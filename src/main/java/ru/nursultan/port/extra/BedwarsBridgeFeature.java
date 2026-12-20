@@ -78,7 +78,7 @@ public final class BedwarsBridgeFeature {
                 return;
             }
         }
-        Direction dir = Direction.getNearest(dx, 0.0, dz, Direction.NORTH);
+        Direction dir = (Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH));
 
         BlockPos support = BlockPos.containing(player.getX(), player.getY() - 0.5, player.getZ());
         var supportState = mc.level.getBlockState(support);

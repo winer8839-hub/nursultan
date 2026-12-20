@@ -45,7 +45,7 @@ public final class SafeWalkFeature {
             release(mc);
             return;
         }
-        Direction dir = Direction.getNearest(motion.x, 0.0, motion.z, Direction.NORTH);
+        Direction dir = (Math.abs(motion.x) > Math.abs(motion.z) ? (motion.x > 0 ? Direction.EAST : Direction.WEST) : (motion.z > 0 ? Direction.SOUTH : Direction.NORTH));
         BlockPos support = BlockPos.containing(player.getX(), player.getY() - 0.5, player.getZ());
         BlockPos ahead = support.relative(dir);
         boolean edge = !mc.level.getBlockState(support).canBeReplaced()
