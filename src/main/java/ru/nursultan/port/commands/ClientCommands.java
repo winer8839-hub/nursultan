@@ -372,6 +372,7 @@ public final class ClientCommands {
     }
 
     private static void registerHelp() {
+        ru.nursultan.port.extra.ExtraCommands.register(DISPATCHER);
         DISPATCHER.register(lit("help")
             .executes(ctx -> showAllHelp(ctx.getSource()))
             .then(arg("command", StringArgumentType.greedyString())

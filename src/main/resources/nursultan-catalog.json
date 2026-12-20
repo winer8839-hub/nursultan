@@ -880,5 +880,19 @@
     "description": "Показывает координаты ближайших деревень, данжей и других построек",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "FakePlayer",
+    "category": "Player",
+    "description": "Фейковый игрок рядом (виден только вам). Команда .fakeplayer <ник>",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "PlayerFinder",
+    "category": "Visuals",
+    "description": "Команда .find <ник> показывает координаты игрока, если он в зоне прорисовки",
+    "hidden": false,
+    "premium": false
   }
 ]

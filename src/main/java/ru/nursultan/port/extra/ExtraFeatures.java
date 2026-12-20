@@ -20,5 +20,7 @@ public final class ExtraFeatures {
         AutoMinerFeature.init();
         AutoWoodcutterFeature.init();
         StructureFinderFeature.init();
+        ExtraCommands.init();
+        FakePlayerFeature.init();
     }
 }
