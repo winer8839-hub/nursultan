@@ -1,7 +1,10 @@
 name: Build mod
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,7 +17,16 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          set -o pipefail
+          ./gradlew build --no-daemon 2>&1 | tee build.log
+      - name: Save log
+        if: always()
+        run: |
+          mkdir -p /tmp/bl && grep -nE "error:|warning: \[|FAILED|What went wrong|BUILD" build.log | head -80 > /tmp/bl/errors.txt || true
+          tail -n 60 build.log > /tmp/bl/tail.txt || true
+          cd /tmp/bl && git init -q -b buildlog && git config user.email a@b.c && git config user.name bot
+          git add -A && git commit -q -m log
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" buildlog
       - uses: actions/upload-artifact@v4
         with:
           name: nursultan-mod
