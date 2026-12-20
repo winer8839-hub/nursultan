@@ -1,0 +1,19 @@
+package ru.nursultan.port.extra;
+
+/** Дополнительные функции, добавленные поверх порта. Существующие модули не затрагиваются. */
+public final class ExtraFeatures {
+    private static boolean initialized;
+
+    private ExtraFeatures() {
+    }
+
+    public static void init() {
+        if (initialized) {
+            return;
+        }
+        initialized = true;
+        ZoomFeature.init();
+        DeathPointFeature.init();
+        BedwarsBridgeFeature.init();
+    }
+}

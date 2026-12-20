@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "ru.nursultan.port.friends.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["FriendRayMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,849 @@
+[
+  {
+    "name": "TargetStrafe",
+    "category": "Movement",
+    "description": "Направляет ваше движение на цель от AttackAura",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Sprint",
+    "category": "Movement",
+    "description": "Автоматически активирует режим бега, когда игрок начинает двигаться",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "GuiMove",
+    "category": "Movement",
+    "description": "Позволяет перемещаться с открытым инвентарем, не прерывая процесс передвижения",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoSlow",
+    "category": "Movement",
+    "description": "Убирает замедление при использовании предмета",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoExplosion",
+    "category": "Combat",
+    "description": "Автоматически взрывает кристаллы",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoVelocity",
+    "category": "Combat",
+    "description": "Не позволяет разным условиям в мире откидывать игрока",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoTotem",
+    "category": "Combat",
+    "description": "Автоматически помещает тотем бессмертия во вторую руку",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoTool",
+    "category": "Player",
+    "description": "Автоматически выбирает лучший инструмент в инвентаре для добычи блоков и атаки противника",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "StreamerMode",
+    "category": "Miscellaneous",
+    "description": "Скрывает ваш ник, обеспечивая конфиденциальность и защиту от преследования",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FreeCamera",
+    "category": "Movement",
+    "description": "Позволяет перемещаться в свободной камере",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AntiBot",
+    "category": "Combat",
+    "description": "Определяет и метит ботов, вызванных системой античита",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ClickGui",
+    "category": "Miscellaneous",
+    "description": "Меню клиента",
+    "hidden": true,
+    "premium": false
+  },
+  {
+    "name": "AutoTrade",
+    "category": "Miscellaneous",
+    "description": "Покупает у жителей указанный предмет, пока он не перестанет быть выгодным",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "TapeMouse",
+    "category": "Miscellaneous",
+    "description": "Автоматически воспроизводит клик мыши",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AttackAura",
+    "category": "Combat",
+    "description": "Автоматически атакует существ в радиусе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoSwap",
+    "category": "Combat",
+    "description": "Автоматически перемещает предметы между главной и второй руками",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "WTap",
+    "category": "Combat",
+    "description": "Автоматически активирует спринт при ударе для увеличения отталкивания противника",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Removals",
+    "category": "Visuals",
+    "description": "Увеличивает FPS, убирая лишние визуальные эффекты",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Prediction",
+    "category": "Visuals",
+    "description": "Предугадывает куда и за сколько времени упадет предмет",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoRespawn",
+    "category": "Player",
+    "description": "Автоматически возрождает игрока после смерти",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Tags",
+    "category": "Visuals",
+    "description": "Отображает имя и информацию об существах",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AimBot",
+    "category": "Combat",
+    "description": "Наводится на ближайшего игрока к прицелу при броске трезубца/лука",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoPotion",
+    "category": "Player",
+    "description": "Автоматически использует зелья, бросая их под себя",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoAccept",
+    "category": "Miscellaneous",
+    "description": "Автоматически принимает запросы на телепортацию от других игроков",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoSlotChange",
+    "category": "Combat",
+    "description": "Исправляет ошибки, связанные со сменой предметов в инвентаре",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "BlockESP",
+    "category": "Visuals",
+    "description": "Подсвечивает выбранные блоки",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SwordAnimations",
+    "category": "Visuals",
+    "description": "Позволяет изменить анимацию удара",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ClickPearl",
+    "category": "Player",
+    "description": "Позволяет мгновенно бросать эндер-жемчуг, нажатием на определённую кнопку",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ClickFriend",
+    "category": "Miscellaneous",
+    "description": "Упрощает добавление друзей, позволяя добавлять их в список друзей одним кликом",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoPush",
+    "category": "Movement",
+    "description": "Позволяет не отталкиваться при определенных условиях, обеспечивая стабильное передвижение",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoJumpDelay",
+    "category": "Movement",
+    "description": "Убирает задержку между прыжками, позволяя прыгать быстрее",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Interface",
+    "category": "Visuals",
+    "description": "Визуальный интерфейс клиента",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "DiscordActivity",
+    "category": "Miscellaneous",
+    "description": "Отображает игровую активность",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Trails",
+    "category": "Visuals",
+    "description": "Рисует шлейф по последним позициям существ",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "JumpCircles",
+    "category": "Visuals",
+    "description": "Добавляет эффекты при прыжке",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Timer",
+    "category": "Movement",
+    "description": "Ускоряет время обновления игры",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ElytraHelper",
+    "category": "Miscellaneous",
+    "description": "Позволяет быстро одеть или снять элитру, упрощая полёт и манипуляции с ней",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "EntityESP",
+    "category": "Visuals",
+    "description": "Отображает позиции и информацию о существах",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoArmor",
+    "category": "Player",
+    "description": "Автоматически одевает лучшую броню, обеспечивая максимальную защиту",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Particles",
+    "category": "Visuals",
+    "description": "Добавляет частицы при разных условиях",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ViewModel",
+    "category": "Visuals",
+    "description": "Позволяет изменить положение рук",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "HitBoxes",
+    "category": "Combat",
+    "description": "Изменяет размеры хитбоксов существ",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoLeave",
+    "category": "Miscellaneous",
+    "description": "Избегает нежелательные встречи с игроками, выбранным способом, обеспечивая безопасность",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AntiAFK",
+    "category": "Player",
+    "description": "Предотвращает кик сервером за AFK (Отсутствие активности)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "LockSlots",
+    "category": "Player",
+    "description": "Запрещает выбрасывать предметы из выбранных слотов хотбара",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Arrows",
+    "category": "Visuals",
+    "description": "Рисует указатели на позиции разных существ",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ItemScroller",
+    "category": "Player",
+    "description": "Позволяет быстро перекладывать вещи в инвентаре",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Crosshair",
+    "category": "Visuals",
+    "description": "Позволяет кастомизировать прицел",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "WallClimb",
+    "category": "Movement",
+    "description": "Позволяет взбираться по стенам",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoFriendDamage",
+    "category": "Combat",
+    "description": "Отключает возможность наносить урон друзьям",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FullBright",
+    "category": "Visuals",
+    "description": "Освещает темные места в мире",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoFish",
+    "category": "Player",
+    "description": "Автоматизирует процесс рыбалки",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "OpenWalls",
+    "category": "Miscellaneous",
+    "description": "Позволяет кликать по контейнерам через стены",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoInteract",
+    "category": "Player",
+    "description": "Отменяет взаимодействие по выбранным сущностям и блокам",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "InventoryPlus",
+    "category": "Miscellaneous",
+    "description": "Добавляет дополнительные 4 слота в инвентаре, увеличивая его вместимость",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Tracers",
+    "category": "Visuals",
+    "description": "Рисует линии до существ",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AirJump",
+    "category": "Movement",
+    "description": "Позволяет прыгать в воздухе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "TriggerBot",
+    "category": "Combat",
+    "description": "Автоматически атакует врагов, находящихся в зоне прицела",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Flight",
+    "category": "Movement",
+    "description": "Позволяет летать, облегчая перемещение",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ToggleSounds",
+    "category": "Miscellaneous",
+    "description": "Воспроизводит звуки при изменении состояния модулей",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "TickRateSync",
+    "category": "Miscellaneous",
+    "description": "Синхронизирует перезарядку атаки с TPS сервера",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Ambience",
+    "category": "Visuals",
+    "description": "Позволяет изменять атмосферу игры",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ChinaHat",
+    "category": "Visuals",
+    "description": "Добавляет китайскую шапку, изменяя внешний вид персонажа",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoEatGApple",
+    "category": "Player",
+    "description": "Автоматически кушает золотые яблоки",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoEntityTrace",
+    "category": "Player",
+    "description": "Позволяет кликать сквозь сущности, при взаимодействии с объектами",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Strafe",
+    "category": "Movement",
+    "description": "Позволяет быстро и резко перемещаться в воздухе, улучшая маневренность и скорость",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FuntimeHelper",
+    "category": "Miscellaneous",
+    "description": "Помощник для сервера Funtime",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ThirdPerson",
+    "category": "Visuals",
+    "description": "Позволяет осмотреться от третьего лица без отображения другим игрокам",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Speed",
+    "category": "Movement",
+    "description": "Ускоряет передвижение",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ShulkerPreview",
+    "category": "Visuals",
+    "description": "Позволяет посмотреть что находится в шалкере (Зажать CTRL при наведении на шалкер)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SeeInvisibles",
+    "category": "Visuals",
+    "description": "Позволяет изменить прозрачность невидимых игроков",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AirPlace",
+    "category": "Miscellaneous",
+    "description": "Позволяет ставить блоки в воздухе, облегчая строительство и манипуляции с блоками",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ReallyWorldHelper",
+    "category": "Miscellaneous",
+    "description": "Помощник для сервера ReallyWorld",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Nuker",
+    "category": "Player",
+    "description": "Автоматически ломает блоки в радиусе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoEat",
+    "category": "Player",
+    "description": "Автоматически кушает, восстанавливая здоровье и голод",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FastExp",
+    "category": "Player",
+    "description": "Позволяет быстро бросать опыт",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoMyst",
+    "category": "Player",
+    "description": "Автоматически открывает сундуки и забирает из них предметы на ивентах сервера Funtime",
+    "hidden": false,
+    "premium": true
+  },
+  {
+    "name": "AspectRatio",
+    "category": "Visuals",
+    "description": "Изменяет соотношение сторон экрана",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Hands",
+    "category": "Visuals",
+    "description": "Накладывает эффект зеркала на ваши руки, изменяя их внешний вид",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoJump",
+    "category": "Movement",
+    "description": "Автоматически прыгает",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ExpCollect",
+    "category": "Miscellaneous",
+    "description": "Автоматически заполняет опыт в пузырек выбранного уровня на сервере Funtime",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoAuth",
+    "category": "Miscellaneous",
+    "description": "Автоматически генерирует и запоминает надежный пароль для аккаунта",
+    "hidden": false,
+    "premium": true
+  },
+  {
+    "name": "Animations",
+    "category": "Visuals",
+    "description": "Анимирует выбранные действия",
+    "hidden": false,
+    "premium": true
+  },
+  {
+    "name": "ChatHelper",
+    "category": "Miscellaneous",
+    "description": "Вспомогательный набор функций для чата",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FastBreak",
+    "category": "Player",
+    "description": "Позволяет быстрее ломать блоки",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SRPSpoofer",
+    "category": "Miscellaneous",
+    "description": "Подменяет данные о том, что установлен серверный ресурс-пак",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "PacketCriticals",
+    "category": "Combat",
+    "description": "Наносит критические удары без надобности прыгать",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SuperFirework",
+    "category": "Movement",
+    "description": "Увеличивает скорость и дальность полета при использовании фейерверков на элитре",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ItemHelper",
+    "category": "Miscellaneous",
+    "description": "Позволяет использовать предмет по нажатию на клавишу",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoWeb",
+    "category": "Movement",
+    "description": "Позволяет быстро перемещаться в паутине",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "VoiceChat",
+    "category": "Miscellaneous",
+    "description": "Позволяет общаться с другими игроками с помощью голосового чата",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoServerRotation",
+    "category": "Miscellaneous",
+    "description": "Не даёт серверу поставить вам положение камеры",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoJoin",
+    "category": "Player",
+    "description": "Автоматически заходит на указанный сервер",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FastPlace",
+    "category": "Miscellaneous",
+    "description": "Позволяет ставить блоки без задержки",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ExtendedTab",
+    "category": "Visuals",
+    "description": "Увеличивает отображаемое кол-во игроков в табе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Scoreboard Health",
+    "category": "Miscellaneous",
+    "description": "Использует альтернативный способ получения здоровья игроков",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ElytraTarget",
+    "category": "Movement",
+    "description": "Летит на элитре за целью Attack Aura",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AuctionHelper",
+    "category": "Miscellaneous",
+    "description": "Отображает самый выгодный предмет на аукционе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ItemPhysics",
+    "category": "Visuals",
+    "description": "Добавляет физику предметам на земле",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoClanUpgrade",
+    "category": "Miscellaneous",
+    "description": "Автоматически прокачивает уровень клана с помощью красной пыли на Funtime",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "IRC",
+    "category": "Miscellaneous",
+    "description": "Позволяет общаться с другими пользователями в чате",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "MovementHelper",
+    "category": "Movement",
+    "description": "Содержит в себе вспомогательные функции для передвижения",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "ItemRelease",
+    "category": "Player",
+    "description": "Автоматически выпускает предмет, когда он полностью натянут",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoCreeperFarm",
+    "category": "Miscellaneous",
+    "description": "Автоматически бегает убивает криперов",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoInvisible",
+    "category": "Player",
+    "description": "Автоматически пьет зелье невидимости",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "HolyWorldHelper",
+    "category": "Miscellaneous",
+    "description": "Помощник для сервера HolyWorld",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FireworkESP",
+    "category": "Visuals",
+    "description": "Отображает где был использован фейерверк",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "PartyPoint",
+    "category": "Miscellaneous",
+    "description": "Позволяет ставить метки в вашей группе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "UseTracker",
+    "category": "Miscellaneous",
+    "description": "Оповещает об использовании еды/зелий другими игроками",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Blink",
+    "category": "Player",
+    "description": "Позволяет замораживать ваши пакеты",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "WebTrap",
+    "category": "Combat",
+    "description": "Автоматически закрывает противника в паутину",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "PotionTracker",
+    "category": "Miscellaneous",
+    "description": "Оповещает о наложенных эффектах",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AirStuck",
+    "category": "Movement",
+    "description": "Позволяет зависать в воздухе",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "FarmBuilder",
+    "category": "Miscellaneous",
+    "description": "Автоматически строит фармилку криперов",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Trajectory",
+    "category": "Visuals",
+    "description": "Рисует траекторию полета кидаемого предмета",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "WaterLeave",
+    "category": "Movement",
+    "description": "Позволяет выпрыгнуть из воды (нужен песок душ или магма в воде под вами)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "NoFall",
+    "category": "Movement",
+    "description": "Убирает урон от падения",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SpawnerScanner",
+    "category": "Visuals",
+    "description": "Показывает ближайшие спавнеры незерской крепости и бастиона",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Zoom",
+    "category": "Visuals",
+    "description": "Приближает картинку, временно уменьшая FOV",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "DeathPoint",
+    "category": "Player",
+    "description": "Показывает в чате координаты места вашей смерти",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "BedwarsBridge",
+    "category": "Movement",
+    "description": "Автоматически и быстро строит мост из блоков под ногами и впереди по ходу движения (для BedWars)",
+    "hidden": false,
+    "premium": false
+  }
+]

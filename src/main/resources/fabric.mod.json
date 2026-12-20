@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "nursultan",
+  "version": "${version}",
+  "name": "Nursultan",
+  "mixins": ["nursultan.mixins.json", "nursultan-player.mixins.json", "nursultan-friends.mixins.json", "nursultan-combat.mixins.json", "nursultan-movement.mixins.json", "nursultan-visual.mixins.json", "nursultan-misc.mixins.json"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.nursultan.port.NursultanClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

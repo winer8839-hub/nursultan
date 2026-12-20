@@ -1,0 +1,5 @@
+{
+  "nursultan.friends.added": "Friend '%s' added!",
+  "nursultan.friends.removed": "Friend '%s' removed!",
+  "nursultan.friends.save_failed": "Could not save the local friend list."
+}

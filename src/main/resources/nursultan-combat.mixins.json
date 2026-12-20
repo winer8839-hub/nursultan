@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "ru.nursultan.port.combat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["EntityCombatAccess", "AuraPlayerAccess", "AuraInputAccess", "AuraFovAccess", "TridentAccess", "TotemPacketMixin", "AuraPlayerMixin", "AuraAttackMixin", "AuraSprintMixin", "AuraRenderMixin", "AuraPacketMixin", "CombatEntityHitboxMixin", "CombatLocalPlayerInputMixin", "CombatGameModeMixin", "CombatInboundPacketMixin", "CombatCommonInboundMixin"],
+  "injectors": {"defaultRequire": 1}
+}

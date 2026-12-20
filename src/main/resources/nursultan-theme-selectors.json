@@ -1,0 +1,122 @@
+[
+  {
+    "key": "selector.basic",
+    "label": "Основной",
+    "initial": -519300847
+  },
+  {
+    "key": "selector.visualModules",
+    "label": "Визуальные модули",
+    "initial": -9175129
+  },
+  {
+    "key": "selector.text",
+    "label": "Текст",
+    "initial": -1
+  },
+  {
+    "key": "selector.inactiveText",
+    "label": "Неактивный текст",
+    "initial": -1342177281
+  },
+  {
+    "key": "selector.headerText",
+    "label": "Текст заголовков",
+    "initial": -1
+  },
+  {
+    "key": "selector.premiumText",
+    "label": "Премиум текст",
+    "initial": -4347546
+  },
+  {
+    "key": "selector.slider",
+    "label": "Слайдер",
+    "initial": -11757206
+  },
+  {
+    "key": "selector.sliderCircle",
+    "label": "Круг слайдера",
+    "initial": -1
+  },
+  {
+    "key": "selector.sliderWindow",
+    "label": "Окно слайдера",
+    "initial": -11757206
+  },
+  {
+    "key": "selector.switch",
+    "label": "Переключатель",
+    "initial": -4325632
+  },
+  {
+    "key": "selector.inactiveSwitch",
+    "label": "Неактивный переключатель",
+    "initial": -65536
+  },
+  {
+    "key": "selector.button",
+    "label": "Кнопка",
+    "initial": -13408697
+  },
+  {
+    "key": "selector.inactiveButton",
+    "label": "Неактивная кнопка",
+    "initial": 2015775797
+  },
+  {
+    "key": "selector.outline",
+    "label": "Обводка",
+    "initial": 843422052
+  },
+  {
+    "key": "selector.separator",
+    "label": "Разделитель",
+    "initial": 603979775
+  },
+  {
+    "key": "selector.scrollBar",
+    "label": "Скролл бар",
+    "initial": 511638957
+  },
+  {
+    "key": "selector.field",
+    "label": "Поле",
+    "initial": 859406163
+  },
+  {
+    "key": "selector.inactiveField",
+    "label": "Неактивное поле",
+    "initial": 54099795
+  },
+  {
+    "key": "selector.logo",
+    "label": "Лого",
+    "initial": -7995468
+  },
+  {
+    "key": "selector.textInLogo",
+    "label": "Текст в лого",
+    "initial": -1
+  },
+  {
+    "key": "selector.backgroundInTooltips",
+    "label": "Фон в подсказках",
+    "initial": -519300847
+  },
+  {
+    "key": "selector.textInTooltips",
+    "label": "Текст в подсказках",
+    "initial": -1
+  },
+  {
+    "key": "selector.windowBackground",
+    "label": "Фон окон",
+    "initial": -1492379375
+  },
+  {
+    "key": "selector.windowText",
+    "label": "Текст окон",
+    "initial": -1
+  }
+]

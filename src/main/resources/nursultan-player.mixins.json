@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "ru.nursultan.port.player.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FishingHookAccessor",
+    "SlotSync",
+    "GameModeMixin",
+    "HelperBossMixin",
+    "HelperInputAccess",
+    "HelperPacketMixin",
+    "HelperBossAccess",
+    "HelperDisconnectMixin",
+    "SprintMixin",
+    "KeepSprintMixin",
+    "PlayerMinecraftAccess",
+    "PlayerEntityTraceMixin",
+    "PlayerScreenMixin",
+    "PlayerPacketSendMixin"
+  ],
+  "injectors": {"defaultRequire": 1}
+}

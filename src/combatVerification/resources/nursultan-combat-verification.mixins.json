@@ -1,0 +1,1 @@
+{"required": true, "package": "ru.nursultan.port.verification.mixin", "compatibilityLevel": "JAVA_21", "client": ["QAWindowMixin", "CombatPacketCheck"], "injectors": {"defaultRequire": 1}}

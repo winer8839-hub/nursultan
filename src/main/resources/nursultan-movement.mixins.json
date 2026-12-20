@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "ru.nursultan.port.movement.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MovementKeyAccess",
+    "MovementMovePacketAccess",
+    "MovementCameraAccess",
+    "MovementTimerMixin",
+    "MovementFireworkMixin",
+    "MovementCameraMixin",
+    "MovementGameRendererMixin",
+    "MovementMinecraftMixin",
+    "MovementEntityMixin",
+    "MovementLivingEntityMixin",
+    "MovementLocalPlayerMixin",
+    "MovementOutboundPacketMixin",
+    "MovementInboundPacketMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

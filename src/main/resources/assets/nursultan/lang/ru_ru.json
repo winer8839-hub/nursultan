@@ -1,0 +1,5 @@
+{
+  "nursultan.friends.added": "Друг с именем '%s' добавлен!",
+  "nursultan.friends.removed": "Друг с именем '%s' удален!",
+  "nursultan.friends.save_failed": "Не удалось сохранить локальный список друзей."
+}
