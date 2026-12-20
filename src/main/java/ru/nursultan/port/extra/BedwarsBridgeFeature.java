@@ -17,90 +17,104 @@ import ru.nursultan.port.Modules;
 import ru.nursultan.port.player.mixin.SlotSync;
 
 /**
- * BedwarsBridge: автоматически и быстро строит мост под ногами и чуть впереди по ходу движения.
- * Ставит блоки в обычном режиме клика по соседнему блоку, как при ручной постройке.
+ * BedwarsBridge в стиле ninja bridging: на краю блока автоматически приседаем (чтобы не упасть)
+ * и ставим блок на боковую грань блока, на котором стоим, по направлению движения.
  */
 public final class BedwarsBridgeFeature {
     private static Modules.Entry module;
-    private static Modules.Option perTick;
     private static Modules.Option delay;
     private static Modules.Option autoSelect;
-    private static Modules.Option onlyMoving;
-    private static Modules.Option tower;
+    private static Modules.Option edge;
+    private static Modules.Option autoSneak;
+    private static Modules.Option onlyBackwards;
     private static int cooldown;
+    private static boolean forcedSneak;
 
     private BedwarsBridgeFeature() {
     }
 
     public static void init() {
         module = Modules.implement("BedwarsBridge");
-        perTick = module.number("perTick", "Блоков за тик", 1, 1, 3, 1);
         delay = module.number("delay", "Задержка (тики)", 0, 0, 4, 1);
+        edge = module.number("edge", "Расстояние до края (%)", 15, 0, 30, 1);
         autoSelect = module.bool("autoSelect", "Авто-выбор блоков", true);
-        onlyMoving = module.bool("onlyMoving", "Только при движении", false);
-        tower = module.bool("tower", "Башня при прыжке", true);
-        ClientTickEvents.END_CLIENT_TICK.register(BedwarsBridgeFeature::onTick);
+        autoSneak = module.bool("autoSneak", "Авто-приседание на краю", true);
+        onlyBackwards = module.bool("onlyBackwards", "Только спиной вперёд", false);
+        ClientTickEvents.START_CLIENT_TICK.register(BedwarsBridgeFeature::onTick);
+    }
+
+    private static void releaseSneak(Minecraft mc) {
+        if (forcedSneak) {
+            mc.options.keyShift.setDown(false);
+            forcedSneak = false;
+        }
     }
 
     private static void onTick(Minecraft mc) {
         if (module == null || !module.enabled()) {
+            releaseSneak(mc);
             return;
         }
         Player player = mc.player;
-        if (player == null || mc.level == null || mc.gameMode == null || mc.screen != null) {
-            return;
-        }
-        if (player.isSpectator() || player.isUsingItem() || player.getAbilities().flying || player.isInWater()) {
-            return;
-        }
-        if (cooldown > 0) {
-            cooldown--;
+        if (player == null || mc.level == null || mc.gameMode == null || mc.screen != null
+                || player.isSpectator() || player.isUsingItem() || player.getAbilities().flying
+                || player.isInWater() || !player.onGround()) {
+            releaseSneak(mc);
             return;
         }
 
         Vec3 motion = player.getDeltaMovement();
-        double hx = motion.x;
-        double hz = motion.z;
-        double hLen = Math.hypot(hx, hz);
-        boolean moving = hLen > 0.02;
-        if (onlyMoving.enabled() && !moving) {
+        double hLen = Math.hypot(motion.x, motion.z);
+        if (hLen < 0.03) {
+            releaseSneak(mc);
             return;
         }
-        double dx = moving ? hx / hLen : 0.0;
-        double dz = moving ? hz / hLen : 0.0;
+        double dx = motion.x / hLen;
+        double dz = motion.z / hLen;
+        if (onlyBackwards.enabled()) {
+            Vec3 look = player.getLookAngle();
+            if (look.x * dx + look.z * dz > -0.2) {
+                releaseSneak(mc);
+                return;
+            }
+        }
+        Direction dir = Direction.getNearest(dx, 0.0, dz, Direction.NORTH);
+
+        BlockPos support = BlockPos.containing(player.getX(), player.getY() - 0.5, player.getZ());
+        var supportState = mc.level.getBlockState(support);
+        BlockPos target = support.relative(dir);
+        if (supportState.isAir() || supportState.canBeReplaced() || !mc.level.getBlockState(target).canBeReplaced()) {
+            releaseSneak(mc);
+            return;
+        }
 
         HandChoice hand = chooseHand(mc, player);
         if (hand == null) {
+            releaseSneak(mc);
             return;
         }
 
-        int count = (int) Math.round(perTick.number());
-        boolean placedAny = false;
-        BlockPos last = null;
-        for (int i = 0; i < count; i++) {
-            double ahead = moving ? 0.35 + i : 0.0;
-            if (!moving && i > 0) {
-                break;
-            }
-            BlockPos target = BlockPos.containing(player.getX() + dx * ahead, player.getY() - 0.5, player.getZ() + dz * ahead);
-            if (target.equals(last) || !mc.level.getBlockState(target).canBeReplaced()) {
-                continue;
-            }
-            BlockHitResult hit = findHit(mc, player, target);
-            if (hit == null) {
-                continue;
-            }
-            if (!tower.enabled() && !moving) {
-                continue;
-            }
-            var result = mc.gameMode.useItemOn(mc.player, hand.hand, hit);
-            if (result.consumesAction()) {
-                player.swing(hand.hand);
-                placedAny = true;
-                last = target;
-            }
+        // Ninja bridging: приседаем у края, чтобы не упасть.
+        if (autoSneak.enabled()) {
+            mc.options.keyShift.setDown(true);
+            forcedSneak = true;
         }
-        if (placedAny) {
+
+        if (cooldown > 0) {
+            cooldown--;
+            return;
+        }
+        double toEdge = (player.getX() - (support.getX() + 0.5)) * dir.getStepX()
+                + (player.getZ() - (support.getZ() + 0.5)) * dir.getStepZ();
+        if (toEdge < edge.number() / 100.0) {
+            return;
+        }
+        // Клик по боковой грани блока под ногами в сторону движения.
+        Vec3 point = Vec3.atCenterOf(support).add(dir.getStepX() * 0.5, 0.0, dir.getStepZ() * 0.5);
+        BlockHitResult hit = new BlockHitResult(point, dir, support, false);
+        var result = mc.gameMode.useItemOn(mc.player, hand.hand, hit);
+        if (result.consumesAction()) {
+            player.swing(hand.hand);
             cooldown = (int) Math.round(delay.number());
         }
     }
@@ -137,7 +151,7 @@ public final class BedwarsBridgeFeature {
         return null;
     }
 
-    private static boolean isBridgeBlock(ItemStack stack) {
+    static boolean isBridgeBlock(ItemStack stack) {
         if (stack.isEmpty() || !(stack.getItem() instanceof BlockItem blockItem)) {
             return false;
         }
@@ -146,33 +160,5 @@ public final class BedwarsBridgeFeature {
             return false;
         }
         return block.defaultBlockState().isCollisionShapeFullBlock(Minecraft.getInstance().level, BlockPos.ZERO);
-    }
-
-    /** Ищет соседний твёрдый блок, по грани которого можно поставить блок в target. */
-    private static BlockHitResult findHit(Minecraft mc, Player player, BlockPos target) {
-        BlockHitResult best = null;
-        double bestDistance = Double.MAX_VALUE;
-        Vec3 eye = player.getEyePosition();
-        for (Direction direction : Direction.values()) {
-            if (direction == Direction.UP) {
-                continue;
-            }
-            BlockPos neighbor = target.relative(direction);
-            var state = mc.level.getBlockState(neighbor);
-            if (state.isAir() || state.canBeReplaced()) {
-                continue;
-            }
-            Direction face = direction.getOpposite();
-            Vec3 point = Vec3.atCenterOf(neighbor).add(face.getStepX() * 0.5, face.getStepY() * 0.5, face.getStepZ() * 0.5);
-            double distance = eye.distanceToSqr(point);
-            if (distance > 4.5 * 4.5) {
-                continue;
-            }
-            if (distance < bestDistance) {
-                bestDistance = distance;
-                best = new BlockHitResult(point, face, neighbor, false);
-            }
-        }
-        return best;
     }
 }

@@ -842,7 +842,21 @@
   {
     "name": "BedwarsBridge",
     "category": "Movement",
-    "description": "Автоматически и быстро строит мост из блоков под ногами и впереди по ходу движения (для BedWars)",
+    "description": "Ninja bridging: на краю приседает и ставит блок на боковую грань под ногами, строя мост на ходу (BedWars)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SafeWalk",
+    "category": "Movement",
+    "description": "Автоматически приседает у края блока, чтобы не упасть",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "BlockRefill",
+    "category": "Player",
+    "description": "Когда блоки в руке кончаются, подкладывает такие же из инвентаря",
     "hidden": false,
     "premium": false
   }

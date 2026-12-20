@@ -15,5 +15,7 @@ public final class ExtraFeatures {
         ZoomFeature.init();
         DeathPointFeature.init();
         BedwarsBridgeFeature.init();
+        SafeWalkFeature.init();
+        BlockRefillFeature.init();
     }
 }
