@@ -17,5 +17,8 @@ public final class ExtraFeatures {
         BedwarsBridgeFeature.init();
         SafeWalkFeature.init();
         BlockRefillFeature.init();
+        AutoMinerFeature.init();
+        AutoWoodcutterFeature.init();
+        StructureFinderFeature.init();
     }
 }

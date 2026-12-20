@@ -347,6 +347,9 @@ public final class NursultanScreen extends Screen {
             setDragging(searchDragging);
             return true;
         }
+        if(click.button()==0) for(int i=4;i>=0;i--) {
+            if(scrollMax(rows(i))>0 && hit(mx,my,left(i)+106,top(i)+26,14,243)) {sbDrag=i;scrollTo(i,my);setDragging(true);return true;}
+        }
         for(int i=4;i>=0;i--) {
             float x=left(i),y=top(i);
             if(!hit(mx,my,x,y,120,275)) continue;
@@ -393,7 +396,15 @@ public final class NursultanScreen extends Screen {
         }
         return false;
     }
+    private int sbDrag=-1;
+    private void scrollTo(int i,float my) {
+        float y=top(i),max=scrollMax(rows(i));if(max<=0) return;
+        float thumb=Math.max(13,239*241/(241+max)),track=Math.max(1,239-thumb);
+        scrollTarget[i]=Math.clamp((my-(y+28)-thumb/2)/track,0f,1f)*max;
+        scrollMotion[i].value(scrollTarget[i]);
+    }
     @Override public boolean mouseDragged(MouseButtonEvent event,double deltaX,double deltaY) {
+        if(sbDrag>=0) {scrollTo(sbDrag,(float)event.y()/scale());return true;}
         if(configEditor.drag((float)event.x()/scale(),(float)event.y()/scale()))return true;
         if(themeEditor.drag((float)event.x()/scale(),(float)event.y()/scale()))return true;
         if(colorPicker.drag((float)event.x()/scale(),(float)event.y()/scale()))return true;
@@ -402,6 +413,7 @@ public final class NursultanScreen extends Screen {
         return false;
     }
     @Override public boolean mouseReleased(MouseButtonEvent event) {
+        sbDrag=-1;
         configEditor.release();
         themeEditor.release();
         colorPicker.release();

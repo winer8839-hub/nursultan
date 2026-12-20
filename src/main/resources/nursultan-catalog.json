@@ -859,5 +859,26 @@
     "description": "Когда блоки в руке кончаются, подкладывает такие же из инвентаря",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "AutoMiner",
+    "category": "Player",
+    "description": "Бот сам идёт к видимым рудам и добывает их, как игрок, без туннелей",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AutoWoodcutter",
+    "category": "Player",
+    "description": "Бот сам находит деревья и срубает их целиком",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "StructureFinder",
+    "category": "Visuals",
+    "description": "Показывает координаты ближайших деревень, данжей и других построек",
+    "hidden": false,
+    "premium": false
   }
 ]
