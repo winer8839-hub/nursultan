@@ -76,12 +76,12 @@ public final class NursultanHud {
     private static void logo(GuiGraphics g,Minecraft mc) {
         var font=UiFont.medium(14);var icons=UiFont.icons(14);
         float x=HudLayout.x("logo",4,220),y=HudLayout.y("logo",4,29.5f);
-        String channel="Release";
+        String channel="EzraDLC";
         float label=COMPACT.enabled()?-1:font.width(channel)+8;
         int background=HudStyle.background("logo");
         UiShapes.window(g,x,y,label+20,14,4,background,UiShapes.OUTLINE);
         if(!COMPACT.enabled()) separator(g,x+18.5f,y+3.5f);
-        UiFont.icons(16).animated(g,"P",x+4.5f,y+3,UiShapes.ACCENT);
+        UiShapes.texturedRect(g,UiShapes.linearIcon("icons/mainmenu/icon.png"),x+1.6f,y+1.0f,15.2f,12.1f,UiShapes.ACCENT);
         if(!COMPACT.enabled()) font.animated(g,channel,x+22,y+2.5f,UiShapes.ACCENT);
         var top=new ArrayList<Field>();
         if(LOGIN.enabled()) top.add(new Field("W",mc.getUser().getName()));

@@ -129,6 +129,34 @@ public final class NursultanMainMenuScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        try {
+            renderInner(g, mouseX, mouseY, partialTick);
+        } catch (RuntimeException | LinkageError error) {
+            renderFallback(g, mouseX, mouseY);
+        }
+    }
+
+    /** Plain black screen with simple buttons: used if any effect fails on an unusual renderer. */
+    private void renderFallback(GuiGraphics g, int mouseX, int mouseY) {
+        try {
+            g.pose().clear();
+            g.fill(0, 0, width, height, 0xFF000000);
+            float scale = fixedScale();
+            g.pose().scale(scale, scale);
+            layoutButtons();
+            var font = Minecraft.getInstance().font;
+            g.drawString(font, "EzraDLC beta", (int) (fixedWidth() / 2.0f - 30.0f), 20, 0xFFFFFFFF, false);
+            for (MenuButton b : buttons) {
+                g.fill((int) b.x, (int) b.y, (int) (b.x + b.w), (int) (b.y + b.h), 0xFF202020);
+                g.drawString(font, b.label, (int) (b.x + 6.0f), (int) (b.y + b.h / 2.0f - 4.0f), 0xFFFFFFFF, false);
+            }
+            g.pose().clear();
+        } catch (RuntimeException ignored) {
+            // nothing else to do
+        }
+    }
+
+    private void renderInner(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         float scale = fixedScale();
         float w = fixedWidth();
         float h = fixedHeight();
@@ -256,17 +284,59 @@ public final class NursultanMainMenuScreen extends Screen {
         parallaxX += (targetPx - parallaxX) * blend;
         parallaxY += (targetPy - parallaxY) * blend;
 
-        UiShapes.gradient(g, 0, 0, w, h, 0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000);
+        // 1. black base
+        g.fill(0, 0, Math.round(w) + 1, Math.round(h) + 1, 0xFF000000);
 
-        g.pose().pushMatrix();
-        g.pose().translate(-(parallaxX + 8.0f), -(parallaxY + 8.0f));
-        g.pose().scale(1.1f, 1.1f);
-        Identifier bgTex = UiShapes.linearIcon(PATH_BG);
-        UiShapes.texturedRect(g, bgTex, 0.0f, 0.0f, w, h, 0xFFFFFFFF);
-        UiShapes.gradient(g, 0, 0, w, h, 0xC8000000, 0xC8000000, 0xC8000000, 0xC8000000);
-        g.pose().popMatrix();
+        // 2. grayscale photo, optional: skipped silently if the texture cannot be used
+        try {
+            g.pose().pushMatrix();
+            g.pose().translate(-(parallaxX + 8.0f), -(parallaxY + 8.0f));
+            g.pose().scale(1.1f, 1.1f);
+            Identifier bgTex = UiShapes.linearIcon(PATH_BG);
+            UiShapes.texturedRect(g, bgTex, 0.0f, 0.0f, w, h, 0xB4FFFFFF);
+            g.pose().popMatrix();
+        } catch (RuntimeException ignored) {
+            // keep the plain black base
+        }
+
+        float t = (now % 600000L) / 1000.0f;
+
+        // 3. soft breathing light behind the logo (left side)
+        int glow = Math.round(34.0f + 12.0f * (float) Math.sin(t * 0.7f));
+        int gc = withAlpha(0xFFFFFF, glow);
+        UiShapes.gradient(g, 0, 0, w * 0.36f, h, 0x00FFFFFF, gc, gc, 0x00FFFFFF);
+        UiShapes.gradient(g, w * 0.36f, 0, w * 0.36f, h, gc, 0x00FFFFFF, 0x00FFFFFF, gc);
+
+        // 4. drifting dust particles
+        int count = w < 600.0f ? 36 : 70;
+        for (int i = 0; i < count; i++) {
+            float sx = frac((float) Math.sin(i * 12.9898) * 43758.5453f);
+            float sy = frac((float) Math.sin(i * 78.233) * 24634.6345f);
+            float sp = 5.0f + frac((float) Math.sin(i * 39.346) * 31415.9265f) * 16.0f;
+            float y = h + 6.0f - ((t * sp + sy * (h + 12.0f)) % (h + 12.0f));
+            float x = sx * w + (float) Math.sin(t * 0.45f + i) * 7.0f + parallaxX * (0.4f + sp * 0.03f);
+            float fade = Math.min(1.0f, Math.min(y, h - y) / (h * 0.18f));
+            float twinkle = 0.55f + 0.45f * (float) Math.sin(t * 1.6f + i * 1.7f);
+            int alpha = Math.round(Math.clamp(fade, 0.0f, 1.0f) * twinkle * (60.0f + sp * 5.0f));
+            int size = sp > 16.0f ? 2 : 1;
+            int px = Math.round(x);
+            int py = Math.round(y);
+            g.fill(px, py, px + size, py + size, withAlpha(0xFFFFFF, alpha));
+        }
+
+        // 5. vignette: dark top, bottom and sides
+        int dark = 0xC8000000;
+        int none = 0x00000000;
+        UiShapes.gradient(g, 0, 0, w, h * 0.28f, dark, dark, none, none);
+        UiShapes.gradient(g, 0, h * 0.72f, w, h * 0.28f, none, none, dark, dark);
+        UiShapes.gradient(g, 0, 0, w * 0.12f, h, 0x90000000, none, none, 0x90000000);
+        UiShapes.gradient(g, w * 0.88f, 0, w * 0.12f, h, none, 0x90000000, 0x90000000, none);
 
         return new float[]{parallaxX, parallaxY};
+    }
+
+    private static float frac(float v) {
+        return v - (float) Math.floor(v);
     }
 
     static int withAlpha(int argb, int alpha) {
