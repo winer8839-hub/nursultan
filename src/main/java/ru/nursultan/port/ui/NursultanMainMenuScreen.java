@@ -200,12 +200,12 @@ public final class NursultanMainMenuScreen extends Screen {
             Identifier iconTex = UiShapes.linearIcon(PATH_ICON);
             float iw = 983.0f;
             float ih = 781.0f;
-            UiShapes.texturedRect(g, iconTex,
+            LogoArt.draw(g,
                 iw * 0.1f * scaleY + px * 0.4f,
                 cy - iw * 0.2f * scaleY + py * 0.4f,
                 iw * 0.5f * scaleY,
                 ih * 0.5f * scaleY,
-                withAlpha(LOGO_COLOR, Math.round(255.0f * anim)));
+                Math.round(255.0f * anim), false);
         }
 
         g.pose().popMatrix();
