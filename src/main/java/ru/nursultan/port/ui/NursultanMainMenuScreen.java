@@ -21,12 +21,12 @@ import net.minecraft.util.Util;
  * 5 right-aligned gradient buttons, smooth 350ms open/close transitions.
  */
 public final class NursultanMainMenuScreen extends Screen {
-    private static final int LOGO_COLOR = 0xFF006EEF;
+    private static final int LOGO_COLOR = 0xFFFFFFFF;
     private static final int BTN_DARK = 0xFF080808;
     private static final int BTN_LIGHT = 0xFF232323;
     private static final int TEXT_BASE = 0xFFDEDEDE;
-    private static final int WAVE_START = 0xFF00E5FF;
-    private static final int WAVE_END = 0xFF1200FF;
+    private static final int WAVE_START = 0xFFFFFFFF;
+    private static final int WAVE_END = 0xFF7A7A7A;
 
     private static final String PATH_BG = "icons/mainmenu/background.png";
     private static final String PATH_ICON = "icons/mainmenu/icon.png";
@@ -56,7 +56,7 @@ public final class NursultanMainMenuScreen extends Screen {
     private Runnable pendingAction;
 
     public NursultanMainMenuScreen() {
-        super(Component.literal("Nursultan"));
+        super(Component.literal("EzraDLC beta"));
     }
 
     @Override
@@ -187,7 +187,7 @@ public final class NursultanMainMenuScreen extends Screen {
             ? cx - btnW / 2.0f
             : Math.clamp(w - btnW - (btnW - 40.0f) * (w * 2.0f / 3456.0f), cx + 8.0f, w);
 
-        String copy = "Авторское право © NursultanClient " + Year.now().getValue();
+        String copy = "Авторское право © EzraDLC beta " + Year.now().getValue();
         UiFont copyFont = UiFont.medium(13);
         copyFont.draw(g, copy, cx - copyFont.width(copy) / 2.0f, h - 10.0f,
             withAlpha(TEXT_BASE, Math.round(100.0f * anim)));
@@ -195,11 +195,11 @@ public final class NursultanMainMenuScreen extends Screen {
         UiFont titleFont = UiFont.bold(36);
         float titleY = cy - 75.0f - 26.0f;
         int titleAlpha = Math.round(255.0f * anim);
-        UiShapes.waveText(g, titleFont, "Nursultan",
-            colX + btnW / 2.0f - titleFont.width("Nursultan") / 2.0f,
+        UiShapes.waveText(g, titleFont, "EzraDLC",
+            colX + btnW / 2.0f - titleFont.width("EzraDLC") / 2.0f,
             titleY, WAVE_START, WAVE_END, 10, 30, titleAlpha);
-        UiShapes.waveText(g, titleFont, "Client",
-            colX + btnW / 2.0f - titleFont.width("Client") / 2.0f,
+        UiShapes.waveText(g, titleFont, "beta",
+            colX + btnW / 2.0f - titleFont.width("beta") / 2.0f,
             titleY + 16.0f, WAVE_START, WAVE_END, 10, 30, titleAlpha);
 
         UiFont btnFont = UiFont.medium(26);
@@ -256,14 +256,14 @@ public final class NursultanMainMenuScreen extends Screen {
         parallaxX += (targetPx - parallaxX) * blend;
         parallaxY += (targetPy - parallaxY) * blend;
 
-        UiShapes.gradient(g, 0, 0, w, h, 0xFF06080D, 0xFF06080D, 0xFF06080D, 0xFF06080D);
+        UiShapes.gradient(g, 0, 0, w, h, 0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000);
 
         g.pose().pushMatrix();
         g.pose().translate(-(parallaxX + 8.0f), -(parallaxY + 8.0f));
         g.pose().scale(1.1f, 1.1f);
         Identifier bgTex = UiShapes.linearIcon(PATH_BG);
         UiShapes.texturedRect(g, bgTex, 0.0f, 0.0f, w, h, 0xFFFFFFFF);
-        UiShapes.gradient(g, 0, 0, w, h, 0xC8090910, 0xC8090910, 0xC8090910, 0xC8090910);
+        UiShapes.gradient(g, 0, 0, w, h, 0xC8000000, 0xC8000000, 0xC8000000, 0xC8000000);
         g.pose().popMatrix();
 
         return new float[]{parallaxX, parallaxY};

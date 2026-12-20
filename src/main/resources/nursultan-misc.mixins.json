@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "package": "ru.nursultan.port.mixin.misc",
   "compatibilityLevel": "JAVA_21",
   "client": [
@@ -15,6 +15,6 @@
     "MiscGuiMixin"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

@@ -51,7 +51,7 @@ public final class NursultanScreen extends Screen {
     private float sliderLeft;
 
     public NursultanScreen() {
-        super(Component.literal("Nursultan"));
+        super(Component.literal("EzraDLC beta"));
         var all=Modules.all();
         for(var e:all) {
             boolean open=UiState.flag("expanded."+e.name());

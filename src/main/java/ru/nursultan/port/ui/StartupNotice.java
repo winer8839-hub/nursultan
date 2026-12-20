@@ -20,6 +20,7 @@ public final class StartupNotice extends Screen {
     private StartupNotice(Screen next){super(Component.literal("WhitedProducts"));this.next=next;}
 
     public static void register() {
+        if(true)return;
         // Automated fixture launches must not open a user's browser.
         if(!System.getProperty("nursultan.verification.focus","").isEmpty())return;
         ClientTickEvents.END_CLIENT_TICK.register(new java.util.function.Consumer<Minecraft>() {

@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "package": "ru.nursultan.port.mixin.visual",
   "compatibilityLevel": "JAVA_21",
   "client": [
@@ -49,6 +49,6 @@
     "VisualPacketMixin"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

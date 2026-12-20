@@ -1,7 +1,24 @@
 {
-  "required": true,
+  "required": false,
   "package": "ru.nursultan.port.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["KeyboardMixin", "MouseMixin", "ItemUseMixin", "JumpMixin", "VisionMixin","AspectMixin","CooldownAccess","CooldownTime","TabHeaderAccess","UiBlurMixin","MinecraftUserAccess","MainMenuMixin","CommandSuggestionsMixin","CommandClickMixin"],
-  "injectors": {"defaultRequire": 1}
+  "client": [
+    "KeyboardMixin",
+    "MouseMixin",
+    "ItemUseMixin",
+    "JumpMixin",
+    "VisionMixin",
+    "AspectMixin",
+    "CooldownAccess",
+    "CooldownTime",
+    "TabHeaderAccess",
+    "UiBlurMixin",
+    "MinecraftUserAccess",
+    "MainMenuMixin",
+    "CommandSuggestionsMixin",
+    "CommandClickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
 }

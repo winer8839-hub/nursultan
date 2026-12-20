@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "package": "ru.nursultan.port.player.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
@@ -18,5 +18,7 @@
     "PlayerScreenMixin",
     "PlayerPacketSendMixin"
   ],
-  "injectors": {"defaultRequire": 1}
+  "injectors": {
+    "defaultRequire": 0
+  }
 }

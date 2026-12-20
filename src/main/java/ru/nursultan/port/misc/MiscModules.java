@@ -500,7 +500,7 @@ public final class MiscModules {
     static void chat(String msg) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.gui != null) {
-            mc.gui.getChat().addMessage(Component.literal("[Nursultan] ").withStyle(ChatFormatting.AQUA).append(Component.literal(msg).withStyle(ChatFormatting.GRAY)));
+            mc.gui.getChat().addMessage(Component.literal("[EzraDLC] ").withStyle(ChatFormatting.AQUA).append(Component.literal(msg).withStyle(ChatFormatting.GRAY)));
         }
     }
 }

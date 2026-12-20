@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "package": "ru.nursultan.port.movement.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
@@ -18,6 +18,6 @@
     "MovementInboundPacketMixin"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

@@ -557,7 +557,7 @@ public final class BlockScanFeature {
     private static void chat(String msg) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            mc.player.displayClientMessage(Component.literal("§b[Nursultan]§r " + msg), false);
+            mc.player.displayClientMessage(Component.literal("§f[EzraDLC]§r " + msg), false);
         }
     }
 

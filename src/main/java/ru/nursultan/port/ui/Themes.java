@@ -49,7 +49,7 @@ public final class Themes {
             }
             Files.writeString(installed,"1",StandardCharsets.UTF_8);
         }catch(IOException|RuntimeException e){log("Could not install editable supplied themes",e);}
-        for(var name:List.of("Iconic.file","Blue.file","500$.file"))try {
+        for(var name:List.of("Iconic.file","Blue.file","500$.file","Matrix.file","Hacker.file","Sakura.file","Neon.file","Toxic.file","Space.file","Sunset.file","Ocean.file","Blood.file","Gold.file","Ice.file","YinYang.file"))try {
             var theme=resource(name);if(theme.builtin || Files.isRegularFile(directory().resolve(theme.name+".file")))themes.put(theme.name,theme);
         }catch(IOException|RuntimeException e){log("Could not read bundled theme "+name,e);}
         if(Files.isDirectory(directory()))try(var paths=Files.list(directory())) {

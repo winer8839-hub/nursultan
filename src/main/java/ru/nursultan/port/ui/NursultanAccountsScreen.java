@@ -262,7 +262,7 @@ public final class NursultanAccountsScreen extends Screen {
 
             boolean isCurrent = entry.name().equalsIgnoreCase(activeName);
             boolean cardHover = !addModalOpen && mx >= cxCard && mx <= cxCard + cardW && my >= cyCard && my <= cyCard + cardH;
-            int bg = isCurrent ? 0xFF1A2538 : (cardHover ? 0xFF1C1C22 : 0xFF161616);
+            int bg = isCurrent ? 0xFF292929 : (cardHover ? 0xFF1C1C22 : 0xFF161616);
             UiShapes.roundedGradient(g, cxCard, cyCard, cardW, cardH, 13.0f, bg, bg, bg, bg, a);
 
             // Avatar tile 48x48
@@ -272,7 +272,7 @@ public final class NursultanAccountsScreen extends Screen {
             UiShapes.roundedGradient(g, avX, avY, av, av, 8.0f, 0xFF1E542C, 0xFF12301A, 0xFF12301A, 0xFF12301A, a);
             String initial = entry.name().substring(0, 1).toUpperCase(Locale.ROOT);
             titleFont.draw(g, initial, avX + av / 2.0f - titleFont.width(initial) / 2.0f, avY + 13.0f,
-                NursultanMainMenuScreen.withAlpha(0xFF9AC5FF, alpha255));
+                NursultanMainMenuScreen.withAlpha(0xFFCCCCCC, alpha255));
 
             // Top-right badge for Copy / Remove icons (NotificationManager.java:371)
             float badgeW = 46.0f;

@@ -33,8 +33,8 @@ final class HelperAlerts {
         if(Minecraft.getInstance().isWindowActive() || GraphicsEnvironment.isHeadless() || !SystemTray.isSupported())return;
         EventQueue.invokeLater(()->{
             var image=new BufferedImage(16,16,BufferedImage.TYPE_INT_ARGB);var graphics=image.createGraphics();
-            graphics.setColor(new Color(0xc580f4));graphics.drawString("N",3,12);graphics.dispose();
-            var icon=new TrayIcon(image,"Nursultan");icon.setImageAutoSize(true);
+            graphics.setColor(new Color(0xc580f4));graphics.drawString("E",3,12);graphics.dispose();
+            var icon=new TrayIcon(image,"EzraDLC beta");icon.setImageAutoSize(true);
             try {SystemTray.getSystemTray().add(icon);icon.displayMessage("Nursultan",message,TrayIcon.MessageType.INFO);}
             catch(AWTException e){org.slf4j.LoggerFactory.getLogger("Nursultan").debug("Desktop notification unavailable",e);}
             finally{SystemTray.getSystemTray().remove(icon);}
