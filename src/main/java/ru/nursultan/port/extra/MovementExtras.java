@@ -2,7 +2,7 @@ package ru.nursultan.port.extra;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import ru.nursultan.port.Modules;
@@ -46,7 +46,7 @@ public final class MovementExtras {
             return;
         }
         Entity vehicle = mc.player.getVehicle();
-        if (vehicle == null || !vehicle.getType().is(EntityTypeTags.BOATS)) {
+        if (vehicle == null || !isBoat(vehicle)) {
             return;
         }
         var o = mc.options;
@@ -69,6 +69,11 @@ public final class MovementExtras {
         }
         vehicle.setDeltaMovement(mx, vy, mz);
         vehicle.setYRot(mc.player.getYRot());
+    }
+
+    private static boolean isBoat(Entity entity) {
+        String path = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
+        return path.contains("boat") || path.contains("raft");
     }
 
     private static void rocketTick(Minecraft mc) {
