@@ -908,5 +908,61 @@
     "description": "Вспышка, росчерк и удар на экране при атаке",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "ChestESP",
+    "category": "Visuals",
+    "description": "Рамки сундуков, бочек, эндер-сундуков и шалкеров через стены",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "MobESP",
+    "category": "Visuals",
+    "description": "Рамки мобов через стены: враждебные красные, мирные зелёные",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "PlayerESP",
+    "category": "Visuals",
+    "description": "Рамки игроков через стены с ником, расстоянием и здоровьем",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SpecialItemESP",
+    "category": "Visuals",
+    "description": "Подсвечивает ценные выпавшие предметы: алмазы, незерит, тотемы, элитры и др.",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "QItemESP",
+    "category": "Visuals",
+    "description": "Подсвечивает качественные выпавшие предметы: редкие, зачарованные и с названием",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "BoatFly",
+    "category": "Movement",
+    "description": "Полёт на лодке: скорость и подъём настраиваются",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "RocketFly",
+    "category": "Movement",
+    "description": "Разгон на элитрах как от фейерверка без ракет",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "GodMode",
+    "category": "Player",
+    "description": "Неуязвимость, только в одиночной игре или своём мире",
+    "hidden": false,
+    "premium": false
   }
 ]

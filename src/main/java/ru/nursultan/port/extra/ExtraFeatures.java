@@ -23,5 +23,7 @@ public final class ExtraFeatures {
         ExtraCommands.init();
         FakePlayerFeature.init();
         ru.nursultan.port.visual.ExtraVisuals.init();
+        ru.nursultan.port.visual.EspSuite.init();
+        MovementExtras.init();
     }
 }
