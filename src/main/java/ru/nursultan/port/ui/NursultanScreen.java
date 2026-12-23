@@ -16,7 +16,7 @@ import org.lwjgl.glfw.GLFW;
 import ru.nursultan.port.Modules;
 
 public final class NursultanScreen extends Screen {
-    private static final List<String> CATEGORIES=List.of("Combat","Movement","Visuals","Player","Miscellaneous");
+    private static final List<String> CATEGORIES=List.of("Combat","Movement","Visuals","Player","Miscellaneous","Fake-Item","Fake-Cars");
     private record Row(Modules.Entry entry,Modules.Option option,float top,float height,float bodyTop,float bodyBottom,float amount) {}
     private final List<List<Modules.Entry>> categories=new ArrayList<>();
     private final Set<Modules.Entry> expanded=new HashSet<>();
@@ -37,9 +37,9 @@ public final class NursultanScreen extends Screen {
     private final UiAnimation visibility=new UiAnimation(false,true,250);
     private boolean closing;
     private static NursultanScreen fading;
-    private final float[] scroll=new float[5],scrollTarget=new float[5];
+    private final float[] scroll=new float[CATEGORIES.size()],scrollTarget=new float[CATEGORIES.size()];
     // Source sK: 35 units per wheel notch, jy[7] quadratic ease-out over 150 ms.
-    private final UiValue[] scrollMotion={new UiValue(0,150),new UiValue(0,150),new UiValue(0,150),new UiValue(0,150),new UiValue(0,150)};
+    private final UiValue[] scrollMotion=java.util.stream.Stream.generate(()->new UiValue(0,150)).limit(CATEGORIES.size()).toArray(UiValue[]::new);
     private String search="";
     private int caret,selection;
     private float searchOffset;
@@ -70,7 +70,7 @@ public final class NursultanScreen extends Screen {
     private float scale() {
         return 2f/minecraft.getWindow().getGuiScale();
     }
-    private float left(int i) { return (float)Math.floor(width/scale()/2-308)+i*126; }
+    private float left(int i) { return (float)Math.floor(width/scale()/2-(CATEGORIES.size()*126-6)/2f+4)+i*126; }
     private float top(int i) { return (float)Math.floor(height/scale()/2-137.5f); }
     private float searchX() { return width/scale()/2-56.5f; }
     private float searchY() { return height/scale()/2+147.5f; }
@@ -164,7 +164,7 @@ public final class NursultanScreen extends Screen {
         var header=UiFont.medium(24);var name=UiFont.regular(17);var small=UiFont.regular(14);
         Modules.Entry hover=null;
         g.pose().pushMatrix();g.pose().scale(s,s);
-        for(int i=0;i<5;i++) {
+        for(int i=0;i<CATEGORIES.size();i++) {
             float x=left(i),y=top(i);
             UiShapes.window(g,x,y,120,275,8.5f,UiShapes.PANEL,UiShapes.OUTLINE);
             header.tightCentered(g,CATEGORIES.get(i),x+60,y+5,UiShapes.HEADER_TEXT);
@@ -347,10 +347,10 @@ public final class NursultanScreen extends Screen {
             setDragging(searchDragging);
             return true;
         }
-        if(click.button()==0) for(int i=4;i>=0;i--) {
+        if(click.button()==0) for(int i=CATEGORIES.size()-1;i>=0;i--) {
             if(scrollMax(rows(i))>0 && hit(mx,my,left(i)+106,top(i)+26,14,243)) {sbDrag=i;scrollTo(i,my);setDragging(true);return true;}
         }
-        for(int i=4;i>=0;i--) {
+        for(int i=CATEGORIES.size()-1;i>=0;i--) {
             float x=left(i),y=top(i);
             if(!hit(mx,my,x,y,120,275)) continue;
             if(my<y+24) return true;
@@ -427,7 +427,7 @@ public final class NursultanScreen extends Screen {
         if(themeEditor.scroll((float)x/scale(),(float)y/scale(),vertical))return true;
         colorPicker.close();
         if(!bindPopup.isCapturing()) bindPopup.close();
-        for(int i=4;i>=0;i--) if(hit(x/scale(),y/scale(),left(i),top(i),120,275)){
+        for(int i=CATEGORIES.size()-1;i>=0;i--) if(hit(x/scale(),y/scale(),left(i),top(i),120,275)){
             scrollTarget[i]=Math.clamp(scrollTarget[i]-(float)vertical*35,0,scrollMax(rows(i)));
             scrollMotion[i].value(scrollTarget[i]);return true;
         }

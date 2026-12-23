@@ -985,5 +985,47 @@
     "description": "Меняет пропорции модели игрока: чиби, большая голова, тонкий и др.",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "Phone",
+    "category": "Fake-Item",
+    "description": "Телефон: значок в инвентаре, YouTube, браузер, калькулятор, заметки",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Pistol",
+    "category": "Fake-Item",
+    "description": "Визуальный пистолет: выстрелы, отдача, прицел (ПКМ). Урона нет",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AK47",
+    "category": "Fake-Item",
+    "description": "Визуальный автомат: скорострельный, отдача, прицел (ПКМ). Урона нет",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Lamborghini",
+    "category": "Fake-Cars",
+    "description": "В лодке вместо лодки модель Lamborghini",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SportCar",
+    "category": "Fake-Cars",
+    "description": "В лодке вместо лодки модель спорткара",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "Helicopter",
+    "category": "Fake-Cars",
+    "description": "На счастливом гасте вместо него вертолёт с винтом",
+    "hidden": false,
+    "premium": false
   }
 ]
