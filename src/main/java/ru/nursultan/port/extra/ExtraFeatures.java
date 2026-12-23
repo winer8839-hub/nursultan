@@ -22,5 +22,6 @@ public final class ExtraFeatures {
         StructureFinderFeature.init();
         ExtraCommands.init();
         FakePlayerFeature.init();
+        ru.nursultan.port.visual.ExtraVisuals.init();
     }
 }

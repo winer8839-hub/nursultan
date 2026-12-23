@@ -894,5 +894,19 @@
     "description": "Команда .find <ник> показывает координаты игрока, если он в зоне прорисовки",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "TntTimer",
+    "category": "Visuals",
+    "description": "Таймер взрыва над зажжённым TNT (по мотивам клиента друга)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "AttackEffect",
+    "category": "Visuals",
+    "description": "Вспышка, росчерк и удар на экране при атаке",
+    "hidden": false,
+    "premium": false
   }
 ]

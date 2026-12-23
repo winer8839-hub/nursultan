@@ -23,7 +23,7 @@ public final class NursultanHud {
     private static final Modules.Option FPS=MODULE.bool("window.logo.fps","Фпс",true);
     private static final Modules.Option TIME=MODULE.bool("window.logo.time","Время",true);
     private static final Modules.Option COORD=MODULE.bool("window.logo.coordinates","Координаты",true);
-    private static final Modules.Option PING=MODULE.bool("window.logo.ping","Пинг",true);
+    private static final Modules.Option PING=MODULE.bool("window.logo.ping","Пинг",false);
     private static final Modules.Option TPS=MODULE.bool("window.logo.tps","ТПС",true);
     private static final Modules.Option BPS=MODULE.bool("window.logo.bps","БПС",true);
     private static final Modules.Option TOTEMS=MODULE.bool("windows.totems","Счетчик тотемов",true);
@@ -104,7 +104,7 @@ public final class NursultanHud {
         if(COORD.enabled()) {
             var pos=player.blockPosition();bottom.add(new Field("F",pos.getX()+" "+pos.getY()+" "+pos.getZ()));
         }
-        if(PING.enabled()) {
+        if(false && PING.enabled()) {
             var info=mc.getConnection()==null?null:mc.getConnection().getPlayerInfo(player.getUUID());
             bottom.add(new Field("Q",(info==null?0:info.getLatency())+" Ping"));
         }
