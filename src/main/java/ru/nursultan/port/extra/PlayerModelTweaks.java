@@ -34,26 +34,13 @@ public final class PlayerModelTweaks {
         customOnlyMe = custom.bool("onlyMe", "Только я", true);
     }
 
-    private static Player player(int entityId) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return null;
-        }
-        Entity entity = mc.level.getEntity(entityId);
-        return entity instanceof Player p ? p : null;
-    }
-
     private static boolean inScope(Player player, boolean onlyMe) {
         return !onlyMe || player == Minecraft.getInstance().player;
     }
 
     /** Общий масштаб игрока для рендера (1.0 = без изменений). */
-    public static float scaleFor(int entityId) {
-        if (big == null) {
-            return 1.0f;
-        }
-        Player player = player(entityId);
-        if (player == null) {
+    public static float scaleFor(Entity entity) {
+        if (big == null || !(entity instanceof Player player)) {
             return 1.0f;
         }
         float scale = 1.0f;
@@ -72,17 +59,20 @@ public final class PlayerModelTweaks {
         part.zScale = z;
     }
 
-    /** Меняет пропорции частей тела модели игрока. */
-    public static void applyModel(HumanoidModel<?> model, int entityId) {
-        if (custom == null) {
-            return;
-        }
-        Player player = player(entityId);
-        if (player == null) {
-            return;
+    /** Номер выбранной модели для игрока (0 = без изменений). */
+    public static int modeFor(Entity entity) {
+        if (custom == null || !(entity instanceof Player player)) {
+            return 0;
         }
         boolean on = custom.enabled() && inScope(player, customOnlyMe.enabled());
-        int mode = on ? (int) Math.round(customMode.number()) : 0;
+        return on ? (int) Math.round(customMode.number()) : 0;
+    }
+
+    /** Меняет пропорции частей тела модели игрока. */
+    public static void applyModel(HumanoidModel<?> model, int mode, boolean isPlayer) {
+        if (!isPlayer) {
+            return;
+        }
         float hx = 1, hy = 1, hz = 1;
         float bx = 1, by = 1, bz = 1;
         float ax = 1, ay = 1, az = 1;
@@ -122,6 +112,6 @@ public final class PlayerModelTweaks {
         set(model.leftArm, ax, ay, az);
         set(model.rightLeg, lx, ly, lz);
         set(model.leftLeg, lx, ly, lz);
-        model.hat.copyFrom(model.head);
+        set(model.hat, hx, hy, hz);
     }
 }
