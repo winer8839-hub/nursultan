@@ -3,7 +3,7 @@ package ru.nursultan.port.fake;
 import java.net.URI;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
