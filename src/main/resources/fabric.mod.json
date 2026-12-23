@@ -5,7 +5,7 @@
   "name": "EzraDLC beta",
   "description": "EzraDLC beta client for Minecraft 1.21.11",
   "icon": "assets/nursultan/icon.png",
-  "mixins": ["nursultan.mixins.json", "nursultan-player.mixins.json", "nursultan-friends.mixins.json", "nursultan-combat.mixins.json", "nursultan-movement.mixins.json", "nursultan-visual.mixins.json", "nursultan-misc.mixins.json", "ezradlc-loading.mixins.json"],
+  "mixins": ["nursultan.mixins.json", "nursultan-player.mixins.json", "nursultan-friends.mixins.json", "nursultan-combat.mixins.json", "nursultan-movement.mixins.json", "nursultan-visual.mixins.json", "nursultan-misc.mixins.json", "ezradlc-loading.mixins.json", "ezradlc-player.mixins.json"],
   "environment": "client",
   "entrypoints": {
     "client": ["ru.nursultan.port.NursultanClient"]

@@ -964,5 +964,26 @@
     "description": "Неуязвимость, только в одиночной игре или своём мире",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "BigPlayer",
+    "category": "Visuals",
+    "description": "Увеличивает модель игрока (по умолчанию только тебя)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "SmallPlayer",
+    "category": "Visuals",
+    "description": "Уменьшает модель игрока (по умолчанию только тебя)",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "CustomPlayerModel",
+    "category": "Visuals",
+    "description": "Меняет пропорции модели игрока: чиби, большая голова, тонкий и др.",
+    "hidden": false,
+    "premium": false
   }
 ]

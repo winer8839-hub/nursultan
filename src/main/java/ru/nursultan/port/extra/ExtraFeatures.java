@@ -25,5 +25,6 @@ public final class ExtraFeatures {
         ru.nursultan.port.visual.ExtraVisuals.init();
         ru.nursultan.port.visual.EspSuite.init();
         MovementExtras.init();
+        PlayerModelTweaks.init();
     }
 }

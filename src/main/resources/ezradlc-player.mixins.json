@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "ru.nursultan.port.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["PlayerScaleMixin", "HumanoidModelTweakMixin"],
+  "injectors": {"defaultRequire": 0}
+}
