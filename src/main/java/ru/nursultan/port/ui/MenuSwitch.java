@@ -11,11 +11,11 @@ public final class MenuSwitch {
     }
 
     public static void init() {
-        newMenu = Modules.get("ClickGui").bool("newMenu", "Новое меню", true);
+        newMenu = Modules.get("ClickGui").bool("newMenuV2", "Новое меню (бета)", false);
     }
 
     public static Screen create() {
-        return newMenu == null || newMenu.enabled() ? new EzraMenuScreen() : new NursultanScreen();
+        return newMenu != null && newMenu.enabled() ? new EzraMenuScreen() : new NursultanScreen();
     }
 
     public static boolean isMenu(Screen screen) {
