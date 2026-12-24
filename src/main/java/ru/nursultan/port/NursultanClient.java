@@ -44,6 +44,8 @@ public final class NursultanClient implements ClientModInitializer {
         ru.nursultan.port.movement.MovementModules.init();
         ru.nursultan.port.commands.ClientCommands.init();
         ru.nursultan.port.commands.ClientCommandsHud.init();
+        ru.nursultan.port.ui.MusicFeature.init();
+        ru.nursultan.port.ui.WorldLyricsFeature.init();
         Modules.load();
         ru.nursultan.port.ui.StartupNotice.register();
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {

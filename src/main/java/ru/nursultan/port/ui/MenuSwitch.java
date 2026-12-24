@@ -17,6 +17,7 @@ public final class MenuSwitch {
     }
 
     public static void init() {
+        Theme.init();
         menuSize = Modules.get("ClickGui").number("menuSize", "Размер меню", 0.7, 0.5, 1.0, 0.05);
         newMenu = Modules.get("ClickGui").bool("newMenu", "Новое меню", true);
     }

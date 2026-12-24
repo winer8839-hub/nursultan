@@ -216,6 +216,8 @@ final class EzraModel {
                 case "Movement" -> 1;
                 case "Visuals" -> 2;
                 case "Player" -> 3;
+                case "Themes" -> 6;
+                case "Music" -> 7;
                 default -> 4;
             };
             BindValue bind = new BindValue("Module Bind");

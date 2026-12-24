@@ -985,5 +985,26 @@
     "description": "Меняет пропорции модели игрока: чиби, большая голова, тонкий и др.",
     "hidden": false,
     "premium": false
+  },
+  {
+    "name": "Music",
+    "category": "Music",
+    "description": "Играет музыку из папки config/nursultan/music",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "WorldLyrics",
+    "category": "Music",
+    "description": "Показывает текст песни из .lrc файла",
+    "hidden": false,
+    "premium": false
+  },
+  {
+    "name": "MenuTheme",
+    "category": "Themes",
+    "description": "Цвета меню",
+    "hidden": false,
+    "premium": false
   }
 ]

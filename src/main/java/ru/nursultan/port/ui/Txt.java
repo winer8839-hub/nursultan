@@ -12,7 +12,7 @@ final class Txt {
         var font = icons ? UiFont.icons(atlas(size)) : bold ? UiFont.bold(atlas(size)) : UiFont.regular(atlas(size));
         float k = fit(size);
         float top = y - size * (BOOST - 1) * .58f;
-        Gfx.draw(new Matrix3x2f(m).translate(x, top).scale(k, k), () -> font.draw(Gfx.ctx, s, 0, 0, c));
+        Gfx.draw(new Matrix3x2f(m).translate(x, top).scale(k, k), () -> font.draw(Gfx.ctx, s, 0, 0, Theme.color(c)));
         return font.width(s) * k;
     }
     static float reg(Matrix3x2f m, String s, float x, float y, float size, int c) { return text(m, false, false, s, x, y, size, c); }
