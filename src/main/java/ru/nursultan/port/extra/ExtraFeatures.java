@@ -26,7 +26,5 @@ public final class ExtraFeatures {
         ru.nursultan.port.visual.EspSuite.init();
         MovementExtras.init();
         PlayerModelTweaks.init();
-        ru.nursultan.port.fake.FakeItems.init();
-        ru.nursultan.port.fake.FakeCars.init();
     }
 }

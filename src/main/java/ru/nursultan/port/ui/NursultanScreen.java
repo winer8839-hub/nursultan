@@ -16,7 +16,7 @@ import org.lwjgl.glfw.GLFW;
 import ru.nursultan.port.Modules;
 
 public final class NursultanScreen extends Screen {
-    private static final List<String> CATEGORIES=List.of("Combat","Movement","Visuals","Player","Miscellaneous","Fake-Item","Fake-Cars");
+    private static final List<String> CATEGORIES=List.of("Combat","Movement","Visuals","Player","Miscellaneous");
     private record Row(Modules.Entry entry,Modules.Option option,float top,float height,float bodyTop,float bodyBottom,float amount) {}
     private final List<List<Modules.Entry>> categories=new ArrayList<>();
     private final Set<Modules.Entry> expanded=new HashSet<>();
