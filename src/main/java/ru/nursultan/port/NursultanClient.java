@@ -87,7 +87,7 @@ public final class NursultanClient implements ClientModInitializer {
     }
     public static void openMenu() {
         var mc = Minecraft.getInstance();
-        if (mc.player != null && !(mc.screen instanceof NursultanScreen)) mc.setScreen(new NursultanScreen());
+        if (mc.player != null && !ru.nursultan.port.ui.MenuSwitch.isMenu(mc.screen)) mc.setScreen(ru.nursultan.port.ui.MenuSwitch.create());
     }
     public static int useDelay(int vanilla) { return FAST_PLACE.enabled() ? (int)DELAY.number() : vanilla; }
     public static boolean noJumpDelay() { return JUMP.enabled(); }

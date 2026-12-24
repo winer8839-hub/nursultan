@@ -12,6 +12,7 @@ public final class ExtraFeatures {
             return;
         }
         initialized = true;
+        ru.nursultan.port.ui.MenuSwitch.init();
         ZoomFeature.init();
         DeathPointFeature.init();
         BedwarsBridgeFeature.init();
