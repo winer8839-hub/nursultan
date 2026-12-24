@@ -294,7 +294,7 @@ public class EzraClickGui extends Screen {
         c.fill(0, 0, width, height, ((int) (0x70 * ga) << 24));
         if (ga <= 0.003f) return;
 
-        float base = Math.min(1f, Math.min((height - 10f) / H, (width - 10f) / W));
+        float base = Math.min(1f, Math.min((height - 10f) / H, (width - 10f) / W)) * MenuSwitch.size();
         S = base * (0.65f + 0.35f * k);
         ox = (width - W * S) / 2f;
         oy = (height - H * S) / 2f;

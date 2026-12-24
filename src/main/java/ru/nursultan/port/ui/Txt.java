@@ -3,11 +3,16 @@ package ru.nursultan.port.ui;
 import org.joml.Matrix3x2f;
 
 final class Txt {
+    // UiFont draws at half of the atlas size, so the atlas is twice the wanted size.
+    private static final float BOOST = 1.1f;
+    private static int atlas(float size) { return Math.max(2, Math.round(size * BOOST * 2)); }
+    private static float fit(float size) { return size * BOOST * 2 / atlas(size); }
+
     private static float text(Matrix3x2f m, boolean icons, boolean bold, String s, float x, float y, float size, int c) {
-        int px = Math.max(1, Math.round(size));
-        var font = icons ? UiFont.icons(px) : bold ? UiFont.bold(px) : UiFont.regular(px);
-        float k = size / px;
-        Gfx.draw(new Matrix3x2f(m).translate(x, y).scale(k, k), () -> font.draw(Gfx.ctx, s, 0, 0, c));
+        var font = icons ? UiFont.icons(atlas(size)) : bold ? UiFont.bold(atlas(size)) : UiFont.regular(atlas(size));
+        float k = fit(size);
+        float top = y - size * (BOOST - 1) * .58f;
+        Gfx.draw(new Matrix3x2f(m).translate(x, top).scale(k, k), () -> font.draw(Gfx.ctx, s, 0, 0, c));
         return font.width(s) * k;
     }
     static float reg(Matrix3x2f m, String s, float x, float y, float size, int c) { return text(m, false, false, s, x, y, size, c); }
@@ -15,6 +20,6 @@ final class Txt {
     static void icon(Matrix3x2f m, int cp, float x, float y, float size, int c) {
         text(m, cp != Icons.CHEVRON, true, Character.toString(cp), x, y, size, c);
     }
-    static float wReg(String s, float size) { int px = Math.max(1, Math.round(size)); return UiFont.regular(px).width(s) * size / px; }
-    static float wBold(String s, float size) { int px = Math.max(1, Math.round(size)); return UiFont.bold(px).width(s) * size / px; }
+    static float wReg(String s, float size) { return UiFont.regular(atlas(size)).width(s) * fit(size); }
+    static float wBold(String s, float size) { return UiFont.bold(atlas(size)).width(s) * fit(size); }
 }
