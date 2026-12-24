@@ -342,7 +342,7 @@ public class EzraClickGui extends Screen {
 
         gglow(7, 7, 34, 34, 9, 8, 0x50);
         grad(7, 7, 34, 34, 9);
-        ico(Icons.ATOM, 12, 12, 24, WHITE);
+        Gfx.draw(m, () -> LogoArt.draw(Gfx.ctx, (12) - 3, 12, (24) + 6, 24, ((A(0xFFFFFFFF)) >>> 24), false));
         tb("EzraDLC", 48, ty(23, 15), 15, WHITE);
         tr("1.0 RELEASE", 49, ty(36, 6.5f), 6.5f, ACCENT_TXT);
 
@@ -520,7 +520,7 @@ public class EzraClickGui extends Screen {
         fill(x, y, PANEL_W, h, 10, PANEL_BG);
         border(x, y, PANEL_W, h, 10, 1f, 0xFF24364F);
         grad(x, y, PANEL_W, 30, 9);
-        ico(Icons.ATOM, x + 10, y + 8, 13, WHITE);
+        Gfx.draw(m, () -> LogoArt.draw(Gfx.ctx, (x + 10) - 3, y + 8, (13) + 6, 13, ((A(0xFFFFFFFF)) >>> 24), false));
         tb("DAAMKY", x + 30, ty(y + 15, 10), 10, WHITE);
         tb("1.0 RELEASE", x + PANEL_W - 65, ty(y + 15, 7), 7, 0xFFD1E6FF);
         float cy = y + 86;
