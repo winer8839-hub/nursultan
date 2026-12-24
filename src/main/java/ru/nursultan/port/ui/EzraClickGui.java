@@ -109,6 +109,8 @@ public class EzraClickGui extends Screen {
     @Override public boolean isPauseScreen() { return false; }
 
 
+    private float pillY, pillV;
+    private final Map<Mod, float[]> knobs = new HashMap<>();
     static float spring(float t) { return t >= 1 ? 1 : 1 - (float) (Math.exp(-6 * t) * Math.cos(11 * t)); }
     static float clamp01(float v) { return v < 0 ? 0 : Math.min(v, 1); }
     static float easeOutBack(float t, float s) { t = clamp01(t); float u = t - 1; return 1 + (s + 1) * u * u * u + s * u * u; }
@@ -281,6 +283,7 @@ public class EzraClickGui extends Screen {
         MsdfText.msdfMode = EzraModel.useMsdf();
         MsdfText.baseWeight = EzraModel.weight();
         hits.clear();
+        Txt.flush();
 
         long now = System.nanoTime();
         dt = lastNs == 0 ? 0.016f : Math.min(0.05f, (now - lastNs) / 1e9f);
@@ -314,6 +317,12 @@ public class EzraClickGui extends Screen {
 
         updateCover(-1);
         drawWindow();
+        for (int i = 0; i < 26; i++) {
+            float px = SW + 8 + ((i * 73.7f + time * (5 + i % 5)) % (W - SW - 18));
+            float py = H - 8 - ((i * 41.3f + time * (8 + i % 7)) % (H - 16));
+            float twinkle = .5f + .5f * (float) Math.sin(time * 1.7f + i);
+            fill(px, py, 2, 2, 1, ((int) (18 + 40 * twinkle) << 24) | 0xFFFFFF);
+        }
         drawSidebar();
         drawTop();
         if (cat == CAT_CONFIGS && query.isEmpty()) {
@@ -342,9 +351,10 @@ public class EzraClickGui extends Screen {
 
     private void drawSidebar() {
 
-        gglow(7, 7, 34, 34, 9, 8, 0x50);
-        grad(7, 7, 34, 34, 9);
-        Gfx.draw(m, () -> UiShapes.texturedRect(Gfx.ctx, UiShapes.linearIcon("icons/gui/logo.png"), (12) - 4, (12) + (24) * .2f, (24) + 8, ((24) + 8) * 0.531f, A(0xFFFFFFFF)));
+        gglow(7, 7, 34, 34, 10, 6, 0x60);
+        fill(7, 7, 34, 34, 10, 0xFF0A0A0C);
+        border(7, 7, 34, 34, 10, 1f, 0x50FFFFFF);
+        Gfx.draw(m, () -> UiShapes.texturedRect(Gfx.ctx, UiShapes.linearIcon("icons/gui/logo.png"), 9, 24 - 15 * 0.5310f, 30, 30 * 0.5310f, A(0xFFFFFFFF)));
         tb("EzraDLC", 48, ty(23, 15), 15, WHITE);
         tr("1.0 RELEASE", 49, ty(36, 6.5f), 6.5f, ACCENT_TXT);
 
@@ -352,21 +362,23 @@ public class EzraClickGui extends Screen {
         tr("Настройки", 10, ty(234, 8), 8, DIM);
         tr("Дополнительно", 10, ty(315, 8), 8, DIM);
 
+        for (Nav n : NAV) if (n.cat == cat) {
+            if (pillY == 0) pillY = n.cy - 13;
+            pillV = (pillV + (n.cy - 13 - pillY) * 320f * dt) * (float) Math.exp(-17f * dt);
+            pillY += pillV * dt;
+            float stretch = Math.min(7f, Math.abs(pillV) * .025f);
+            gglow(8, pillY - stretch / 2, 118, 26 + stretch, 9, 8, 0x80);
+            grad(8, pillY - stretch / 2, 118, 26 + stretch, 9);
+        }
+
         for (Nav n : NAV) {
             boolean sel = n.cat == cat && query.isEmpty(), dim = false;
             int tc = dim ? 0x59FFFFFF : WHITE;
             float top = n.cy - 13;
 
 
-            float t = lin(n, NAVK, sel ? 1f : 0f, 0.28f);
-            float hv = ap(n, HOV, !dim && hov(8, top, 118, 26) ? 1f : 0f, 16f);
-            if (hv > 0.01f) fill(8, top, 118, 26, 8, ((int) (0x16 * hv) << 24) | 0xFFFFFF);
-            float sw = 118 * easeInOut(t);
-            if (sw >= 3f) {
-                float f = clamp01(sw / 22f);
-                gglowA(8, top, sw, 26, 8, 8, 0x80, f);
-                gradA(8, top, sw, 26, 8, 1f);
-            }
+            float hv = ap(n, HOV, hov(8, top, 118, 26) && !sel ? 1f : 0f, 16f);
+            if (hv > 0.01f) fill(8 + 3 * hv, top, 118 - 3 * hv, 26, 9, ((int) (0x1C * hv) << 24) | 0xFFFFFF);
             ico(n.icon, 13, n.cy - 7, 14, tc);
             tb(n.label, 34, ty(n.cy, 11), 11, tc);
             if (!dim) { final int target = n.cat; hit(8, top, 118, 26, () -> selectCat(target), null); }
@@ -571,7 +583,7 @@ public class EzraClickGui extends Screen {
         float en = ap(mod, EN, mod.enabled ? 1f : 0f, 11f);
         float hv = ap(mod, HOV, vh > 0 && hov(x, vy, CARD_W, vh) ? 1f : 0f, 16f);
         float pop = ap(mod, POP, 0f, 9f);
-        float y = baseY + yOff;
+        float y = baseY + yOff - 1.6f * hv;
 
 
         Matrix3x2f saved = m;
@@ -591,9 +603,15 @@ public class EzraClickGui extends Screen {
         if (mod.hasSettings()) { gearX = ix; ico(Icons.GEAR, ix, y + 5.2f, 11, WHITE); ix += 13.5f; }
         ico(Icons.CLIP, ix, y + 5.2f, 11, 0xFFEDEDF3);
 
+        float[] knob = knobs.computeIfAbsent(mod, key -> new float[] {mod.enabled ? 1 : 0, 0});
+        knob[1] = (knob[1] + ((mod.enabled ? 1 : 0) - knob[0]) * 300f * dt) * (float) Math.exp(-15f * dt);
+        knob[0] += knob[1] * dt;
+        fill(x + CARD_W - 29, y + 5, 21, 11, 5.5f, mix(0xFF2A2F3A, 0xFFE8E8EC, clamp01(knob[0])));
+        fill(x + CARD_W - 27.5f + 10 * knob[0], y + 6.5f, 8, 8, 4, mix(0xFFD8DCE4, 0xFF15151A, clamp01(knob[0])));
+
         if (binding == mod || mod.hasBind()) {
             String bt = binding == mod ? "[...]" : "[" + mod.keyDisplay() + "]";
-            tb(bt, x + CARD_W - 8 - Txt.wBold(bt, 8), y + 5.5f, 8, binding == mod ? ACCENT_TXT : 0xFFE1EEFF);
+            tb(bt, x + CARD_W - 33 - Txt.wBold(bt, 8), y + 5.5f, 8, binding == mod ? ACCENT_TXT : 0xFFE1EEFF);
         }
         int dc = mix(0xFFDADAE1, 0xFFEAF4FF, en);
         float ly = y + 17f;

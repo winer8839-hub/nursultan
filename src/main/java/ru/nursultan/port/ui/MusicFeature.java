@@ -27,6 +27,8 @@ public final class MusicFeature {
     private static Path current;
 
     static Path folder() { return Modules.configsDir().resolveSibling("music"); }
+    private static float length;
+    static float length() { return length; }
     static Path track() { return current; }
     static float position() { return source == 0 ? -1 : AL10.alGetSourcef(source, AL11.AL_SEC_OFFSET); }
 
@@ -73,6 +75,7 @@ public final class MusicFeature {
             if (pcm == null) { say("Не удалось прочитать файл. Нужен формат .ogg"); module.toggle(); return; }
             buffer = AL10.alGenBuffers();
             AL10.alBufferData(buffer, pcm.channels == 1 ? AL10.AL_FORMAT_MONO16 : AL10.AL_FORMAT_STEREO16, pcm.data, pcm.rate);
+            length = (float) pcm.data.remaining() / pcm.channels / pcm.rate;
             LibCStdlib.free(pcm.data);
             source = AL10.alGenSources();
             AL10.alSourcei(source, AL10.AL_SOURCE_RELATIVE, AL10.AL_TRUE);
