@@ -42,6 +42,13 @@ public final class MusicFeature {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> tick());
     }
 
+    private static final String BUILT_IN = "Какая_Разница_-_Рассвет.ogg";
+    private static void say(String text) {
+        var player = net.minecraft.client.Minecraft.getInstance().player;
+        if (player != null) player.displayClientMessage(net.minecraft.network.chat.Component.literal("[Music] " + text), false);
+    }
+    private static boolean builtIn() { return MusicFeature.class.getResource("/assets/nursultan/music/track.ogg") != null; }
+
     private static void tick() {
         if (!module.enabled()) { stop(); return; }
         if (source != 0 && !AL10.alIsSource(source)) source = buffer = 0; // sound engine was reloaded
@@ -50,9 +57,10 @@ public final class MusicFeature {
             AL10.alSourcei(source, AL10.AL_LOOPING, repeat.enabled() ? AL10.AL_TRUE : AL10.AL_FALSE);
             if (AL10.alGetSourcei(source, AL10.AL_SOURCE_STATE) == AL10.AL_STOPPED) module.toggle();
         } else if (loading == null) {
-            List<Path> files = files();
+            List<Path> files = new java.util.ArrayList<>(files());
+            if (builtIn()) files.add(0, folder().resolve(BUILT_IN));
             if (files.isEmpty()) {
-                NotificationHud.toggled("Нет .ogg в папке music", false);
+                say("Положите файл .ogg в " + folder());
                 module.toggle();
                 return;
             }
@@ -62,7 +70,7 @@ public final class MusicFeature {
         } else if (loading.isDone()) {
             Pcm pcm = loading.exceptionally(e -> null).join();
             loading = null;
-            if (pcm == null) { module.toggle(); return; }
+            if (pcm == null) { say("Не удалось прочитать файл. Нужен формат .ogg"); module.toggle(); return; }
             buffer = AL10.alGenBuffers();
             AL10.alBufferData(buffer, pcm.channels == 1 ? AL10.AL_FORMAT_MONO16 : AL10.AL_FORMAT_STEREO16, pcm.data, pcm.rate);
             LibCStdlib.free(pcm.data);
@@ -71,6 +79,8 @@ public final class MusicFeature {
             AL10.alSourcei(source, AL10.AL_BUFFER, buffer);
             AL10.alSourcef(source, AL10.AL_GAIN, (float) volume.number() / 100f);
             AL10.alSourcePlay(source);
+            int error = AL10.alGetError();
+            say(error == AL10.AL_NO_ERROR ? "Играет: " + current.getFileName() : "Ошибка звука OpenAL " + error);
         }
     }
 
@@ -80,6 +90,7 @@ public final class MusicFeature {
             loading = null;
         }
         if (source != 0) {
+            AL10.alGetError();
             AL10.alSourceStop(source);
             AL10.alDeleteSources(source);
             AL10.alDeleteBuffers(buffer);
@@ -100,7 +111,12 @@ public final class MusicFeature {
     private static Pcm decode(Path file) {
         ByteBuffer data = null;
         try (MemoryStack stack = MemoryStack.stackPush()) {
-            byte[] bytes = Files.readAllBytes(file);
+            byte[] bytes;
+            if (Files.isRegularFile(file)) bytes = Files.readAllBytes(file);
+            else try (var in = MusicFeature.class.getResourceAsStream("/assets/nursultan/music/track.ogg")) {
+                if (in == null) return null;
+                bytes = in.readAllBytes();
+            }
             data = MemoryUtil.memAlloc(bytes.length).put(bytes).flip();
             IntBuffer channels = stack.mallocInt(1), rate = stack.mallocInt(1);
             ShortBuffer pcm = STBVorbis.stb_vorbis_decode_memory(data, channels, rate);

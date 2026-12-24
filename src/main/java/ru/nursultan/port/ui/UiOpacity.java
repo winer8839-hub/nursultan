@@ -6,6 +6,6 @@ final class UiOpacity implements AutoCloseable {
     private final float previous;
     private UiOpacity(float amount) {previous=current;current*=Math.clamp(amount,0,1);}
     static UiOpacity push(float amount) {return new UiOpacity(amount);}
-    static int color(int color) {return UiAnimation.alpha(color,current);}
+    static int color(int color) {return UiAnimation.alpha(Theme.hudColor(color),current);}
     public void close() {current=previous;}
 }

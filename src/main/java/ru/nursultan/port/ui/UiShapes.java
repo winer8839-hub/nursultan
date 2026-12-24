@@ -149,6 +149,13 @@ final class UiShapes {
         g.pose().pushMatrix();g.pose().translate(x,y);g.pose().scale(.5f,.5f);
         g.blit(RenderPipelines.GUI_TEXTURED,id,0,0,0,0,pw,ph,pw,ph);g.pose().popMatrix();
     }
+    /** Texture of exactly width x height pixels; alpha is applied as a tint so fades do not rebuild it. */
+    static void crisp(GuiGraphics g,int width,int height,float radius,int fill,int stroke) {
+        int color=fill!=0?fill:stroke,alpha=color>>>24;
+        if(alpha==0) return;
+        var id=shape(width,height,radius,fill!=0?fill|0xFF000000:0,stroke!=0?stroke|0xFF000000:0);
+        g.blit(RenderPipelines.GUI_TEXTURED,id,0,0,0,0,width,height,width,height,width,height,(alpha<<24)|0xFFFFFF);
+    }
     private static Identifier shape(int width,int height,float radius,int fill,int stroke) {
         var key=new Key(width,height,radius*2,fill,stroke);
         var id=textures.get(key);
@@ -211,6 +218,7 @@ final class UiShapes {
     private record GradKey(int w,int h,float r,int tl,int tr,int br,int bl) {}
     private static final Map<GradKey,Identifier> gradTextures=new LinkedHashMap<>(64,.75f,true);
     static void roundedGradient(GuiGraphics g,float x,float y,float w,float h,float radius,int tl,int tr,int br,int bl,float opacity) {
+        tl=Theme.hudColor(tl);tr=Theme.hudColor(tr);br=Theme.hudColor(br);bl=Theme.hudColor(bl);
         int pw=Math.round(w*2),ph=Math.round(h*2);
         if(pw<=0 || ph<=0 || opacity<=0) return;
         var key=new GradKey(pw,ph,radius*2,tl,tr,br,bl);

@@ -44,6 +44,7 @@ public final class NursultanHud {
         MODULE.group("windows","Окна",MODULE.options().stream().filter(o->o.key().startsWith("windows."))
                 .sorted(java.util.Comparator.comparingInt(o->order.indexOf(o.key().substring("windows.".length())))).toList());
         if(!MODULE.enabled()) MODULE.toggle();
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("nursultan","theme_on"),(g,delta)->Theme.hud=true);
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("nursultan","interface"),(g,delta)->{
             HudLayout.beginFrame();
             var mc=Minecraft.getInstance();
@@ -69,6 +70,7 @@ public final class NursultanHud {
             }
             g.pose().popMatrix();
         });
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("nursultan","theme_off"),(g,delta)->Theme.hud=false);
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("nursultan","closing_gui"),(g,delta)->
                 NursultanScreen.renderClosing(g,delta.getGameTimeDeltaPartialTick(false)));
     }

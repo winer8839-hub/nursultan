@@ -47,6 +47,10 @@ public final class WorldLyricsFeature {
         Path track = MusicFeature.track();
         if (!module.enabled() || mc.player == null || mc.screen != null || track == null) return;
         if (!track.equals(loaded)) load(track);
+        if (lines.isEmpty()) {
+            UiFont.medium(16).draw(g, "WorldLyrics: нет файла .lrc для этой песни", 4, g.guiHeight() - 40, 0xFFFFFFFF);
+            return;
+        }
         var line = lines.floorEntry(MusicFeature.position());
         if (line == null || line.getValue().isEmpty()) return;
         if (!line.getKey().equals(shown) || anchor == null || anchor.distanceToSqr(mc.player.getEyePosition()) > 144) {

@@ -109,6 +109,7 @@ public class EzraClickGui extends Screen {
     @Override public boolean isPauseScreen() { return false; }
 
 
+    static float spring(float t) { return t >= 1 ? 1 : 1 - (float) (Math.exp(-6 * t) * Math.cos(11 * t)); }
     static float clamp01(float v) { return v < 0 ? 0 : Math.min(v, 1); }
     static float easeOutBack(float t, float s) { t = clamp01(t); float u = t - 1; return 1 + (s + 1) * u * u * u + s * u * u; }
     static float easeInOut(float t) { t = clamp01(t); return t < 0.5f ? 4 * t * t * t : 1 - (float) Math.pow(-2 * t + 2, 3) / 2f; }
@@ -288,13 +289,14 @@ public class EzraClickGui extends Screen {
 
 
         openT = clamp01(openT + (closing ? -dt / CLOSE_TIME : dt / OPEN_TIME));
-        float k = closing ? openT * openT : easeOutBack(openT, BOUNCE);
+        float k = closing ? openT * openT : spring(openT);
         ga = clamp01(openT * 2.5f);
 
         c.fill(0, 0, width, height, ((int) (0x70 * ga) << 24));
         if (ga <= 0.003f) return;
 
         float base = Math.min(1f, Math.min((height - 10f) / H, (width - 10f) / W)) * MenuSwitch.size();
+        Gfx.res = base * (float) minecraft.getWindow().getGuiScale();
         S = base * (0.65f + 0.35f * k);
         ox = (width - W * S) / 2f;
         oy = (height - H * S) / 2f;
@@ -342,7 +344,7 @@ public class EzraClickGui extends Screen {
 
         gglow(7, 7, 34, 34, 9, 8, 0x50);
         grad(7, 7, 34, 34, 9);
-        Gfx.draw(m, () -> LogoArt.draw(Gfx.ctx, (12) - 3, 12, (24) + 6, 24, ((A(0xFFFFFFFF)) >>> 24), false));
+        Gfx.draw(m, () -> UiShapes.texturedRect(Gfx.ctx, UiShapes.linearIcon("icons/gui/logo.png"), (12) - 4, (12) + (24) * .2f, (24) + 8, ((24) + 8) * 0.531f, A(0xFFFFFFFF)));
         tb("EzraDLC", 48, ty(23, 15), 15, WHITE);
         tr("1.0 RELEASE", 49, ty(36, 6.5f), 6.5f, ACCENT_TXT);
 
@@ -520,7 +522,7 @@ public class EzraClickGui extends Screen {
         fill(x, y, PANEL_W, h, 10, PANEL_BG);
         border(x, y, PANEL_W, h, 10, 1f, 0xFF24364F);
         grad(x, y, PANEL_W, 30, 9);
-        Gfx.draw(m, () -> LogoArt.draw(Gfx.ctx, (x + 10) - 3, y + 8, (13) + 6, 13, ((A(0xFFFFFFFF)) >>> 24), false));
+        Gfx.draw(m, () -> UiShapes.texturedRect(Gfx.ctx, UiShapes.linearIcon("icons/gui/logo.png"), (x + 10) - 4, (y + 8) + (13) * .2f, (13) + 8, ((13) + 8) * 0.531f, A(0xFFFFFFFF)));
         tb("DAAMKY", x + 30, ty(y + 15, 10), 10, WHITE);
         tb("1.0 RELEASE", x + PANEL_W - 65, ty(y + 15, 7), 7, 0xFFD1E6FF);
         float cy = y + 86;
@@ -550,7 +552,8 @@ public class EzraClickGui extends Screen {
             Mod mod = list.get(i);
             float x = COL1, y = 56 + i * CARD_PITCH - scroll;
             if (y + CARD_H < CLIP_T || y > CLIP_B) continue;
-            drawCard(mod, x, y, 0f);
+            float since = time - catT0 - i * 0.03f;
+            drawCard(mod, x, y, since > 1f ? 0f : (float) (34 * Math.exp(-7 * Math.max(0, since)) * Math.cos(13 * Math.max(0, since))));
         }
         alpha = base;
         endScissor();
@@ -572,7 +575,7 @@ public class EzraClickGui extends Screen {
 
 
         Matrix3x2f saved = m;
-        float sc = 1f - 0.045f * pop, ccx = x + CARD_W / 2f, ccy = y + CARD_H / 2f;
+        float sc = 1f - 0.08f * pop * (float) Math.cos((1f - pop) * 14f), ccx = x + CARD_W / 2f, ccy = y + CARD_H / 2f;
         if (pop > 0.002f) m = new Matrix3x2f(saved).translate(ccx, ccy).scale(sc, sc).translate(-ccx, -ccy);
 
         gglowA(x, y, CARD_W, CARD_H, 7, 9, 0x80, en);

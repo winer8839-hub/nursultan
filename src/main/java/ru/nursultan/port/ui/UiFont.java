@@ -30,7 +30,7 @@ public final class UiFont {
     private final Identifier texture;
     private final int side;
     private UiFont(String family,int size) {
-        this.side = size >= 30 ? 1024 : size >= 20 ? 768 : 512;
+        this.side = size >= 40 ? 2048 : size >= 30 ? 1024 : size >= 20 ? 768 : 512;
         var canvas=new BufferedImage(side,side,BufferedImage.TYPE_INT_ARGB);
         var graphics=canvas.createGraphics();
         try(var in=UiFont.class.getResourceAsStream("/assets/nursultan/fonts/"+family+".ttf")) {
@@ -64,6 +64,7 @@ public final class UiFont {
         Minecraft.getInstance().getTextureManager().register(texture,new DynamicTexture(()->texture.toString(),image));
     }
     private Glyph glyph(char c) { return glyphs.getOrDefault((int)c,glyphs.get((int)'?')); }
+    java.awt.Rectangle ink(int c) { return inkBounds.get(c); }
     public float width(String text) {
         int w=0;
         for(int i=0;i<text.length();i++) w+=glyph(text.charAt(i)).w-8;
