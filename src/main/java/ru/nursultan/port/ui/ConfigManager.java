@@ -10,8 +10,8 @@ final class ConfigManager {
         String name = raw.replaceAll("[^\\p{L}\\p{N} _-]", "").trim();
         return name.isEmpty() ? null : name;
     }
-    Path userConfigDirectory() { return Modules.configsDir(); }
-    Path systemDirectory() { return Modules.configsDir().getParent(); }
+    static Path userConfigDirectory() { return Modules.configsDir(); }
+    static Path systemDirectory() { return Modules.configsDir().getParent(); }
     private Path path(String name) { return Modules.configsDir().resolve(name + ".json"); }
     List<String> listUserConfigs() {
         if (!Files.isDirectory(Modules.configsDir())) return List.of();

@@ -375,7 +375,7 @@ public class EzraClickGui extends Screen {
         fill(8, cy - 9.5f, 19, 19, 9.5f, 0xFFDCDCDC);
         ico(Icons.POWER, 11.25f, cy - 6.25f, 12.5f, 0xFF15151A);
         tb("Выйти", 31, ty(cy, 10), 10, 0xFFE9E9E9);
-        hit(8, cy - 13, 118, 26, this::close, null);
+        hit(8, cy - 13, 118, 26, this::onClose, null);
     }
 
     private void drawTop() {
