@@ -15,10 +15,10 @@ public final class MenuSwitch {
     }
 
     public static Screen create() {
-        return newMenu == null || newMenu.enabled() ? new EzraMenuScreen() : new NursultanScreen();
+        return newMenu == null || newMenu.enabled() ? new EzraClickGui() : new NursultanScreen();
     }
 
     public static boolean isMenu(Screen screen) {
-        return screen instanceof NursultanScreen || screen instanceof EzraMenuScreen;
+        return screen instanceof NursultanScreen || screen instanceof EzraClickGui;
     }
 }

@@ -202,6 +202,9 @@ public final class Modules {
             if (binding && code >= -1 && code <= 348) { current=code; save(); }
         }
         public double number() { return current; }
+        public double min() { return min; }
+        public double max() { return max; }
+        public double step() { return step; }
         public void next(int direction) {
             if(action!=null){action.run();return;}
             if (!choices.isEmpty()) current=Math.floorMod((int)current+Integer.signum(direction),choices.size());
